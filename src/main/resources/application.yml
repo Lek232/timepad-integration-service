@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    url: jdbc:postgresql://localhost:5432/timepadDb
+    password: '1234'
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    open-in-view: 'false'
+    hibernate:
+      ddl-auto: create-drop
+  application:
+    name: timepad-integration-service
+
+
+timepad:
+  query-param:
+    organizationId: 471945
+    eventAccessStatus:
+#      - private
+#      - draft
+      - link_only
+#      - public
+    eventModerationStatus:
+#      - featured
+      - shown
+#      - not_moderated
+    limit: 100
+    skip: 0
+  connection:
+    baseUrl: https://api.timepad.ru
+    token: 1f5ebbf4db37f703b66af96068b65bf2268b01c5
+    connectTimeout: 5
+    readTimeout: 10
+  webhooks:
+    ticketSecretPhrase: ticketSecretKey
+    orderSecretPhrase: orderSecretKey
