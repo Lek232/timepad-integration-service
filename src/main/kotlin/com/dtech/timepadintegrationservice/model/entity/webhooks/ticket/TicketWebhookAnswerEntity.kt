@@ -3,7 +3,7 @@ package com.dtech.timepadintegrationservice.model.entity.webhooks.ticket
 import jakarta.persistence.*
 
 @Entity
-@Table(name = "webhook_ticket_answers")
+@Table(name = "webhook_tickets_answers")
 class TicketWebhookAnswerEntity(
 
     @Id

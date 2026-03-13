@@ -17,7 +17,6 @@ class WebhookHandling (
 ) {
 
     fun webhookHandling(payload: String, signatureHeader: String?, secret: String, type: String): ResponseEntity<String>{
-        log.info("Webhook /$type in process...")
         if (signatureHeader == null || !isSignatureValid(payload, signatureHeader, secret)) {
             log.warn("Webhook от Timepad для /$type отклонен: неверная подпись или заголовок отсутствует.")
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Invalid signature")

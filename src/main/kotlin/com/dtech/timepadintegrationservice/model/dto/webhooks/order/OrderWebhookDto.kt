@@ -9,35 +9,35 @@ import java.time.LocalDateTime
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class OrderWebhookDto(
     @JsonProperty("id")
-    val id: Long = 0,
+    val id: Long,
     @JsonProperty("created_at")
-    val createdAt: OffsetDateTime = OffsetDateTime.now(),
+    val createdAt: OffsetDateTime,
     @JsonProperty("status")
-    val status: Status = Status(),
+    val status: Status,
     @JsonProperty("mail")
-    val mail: String = "",
+    val mail: String,
     @JsonProperty("payment")
-    val payment: Payment = Payment(),
+    val payment: Payment,
     @JsonProperty("tickets")
-    val tickets: MutableList<Ticket> = mutableListOf(),
+    val tickets: MutableList<Ticket>,
     @JsonProperty("answers")
     val answers: MutableMap<String, String> = mutableMapOf(),
     @JsonProperty("promocodes")
     val promocodes: MutableMap<String, String> = mutableMapOf(),
     @JsonProperty("event")
-    val event: Event = Event(),
+    val event: Event,
     @JsonProperty("referrer")
-    val referrer: Referrer = Referrer(),
+    val referrer: Referrer,
     @JsonProperty("subscribed_to_newsletter")
-    val subscribedToNewsletter: Boolean = false,
+    val subscribedToNewsletter: Boolean,
     @JsonProperty("hook_generated_at")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-    val hookGeneratedAt: LocalDateTime = LocalDateTime.now(),
+    val hookGeneratedAt: LocalDateTime,
     @JsonProperty("hook_guid")
-    val hookGuid: String = "",
+    val hookGuid: String,
     @JsonProperty("hook_triggered_at")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss.SSS")
-    val hookTriggeredAt: LocalDateTime = LocalDateTime.now()
+    val hookTriggeredAt: LocalDateTime
 ) {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -55,7 +55,7 @@ data class OrderWebhookDto(
         @JsonProperty("discount")
         val discount: Double = 0.0,
         @JsonProperty("paid_at")
-        val paidAt: OffsetDateTime = OffsetDateTime.now(),
+        val paidAt: OffsetDateTime? = null,
         @JsonProperty("payment_type")
         val paymentType: String = "",
         @JsonProperty("payment_link")

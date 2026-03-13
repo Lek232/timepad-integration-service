@@ -1,9 +1,9 @@
-package com.dtech.timepadintegrationservice.component.updaters
+package com.dtech.timepadintegrationservice.service.updaters.webhook
 
 import com.dtech.timepadintegrationservice.model.entity.webhooks.ticket.TicketWebhookEntity
-import org.springframework.stereotype.Component
+import org.springframework.stereotype.Service
 
-@Component
+@Service
 class TicketEntityUpdater {
 
     fun update(existing: TicketWebhookEntity, new: TicketWebhookEntity) {
