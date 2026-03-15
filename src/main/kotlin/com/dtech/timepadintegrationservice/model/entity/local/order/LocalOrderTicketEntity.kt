@@ -17,8 +17,8 @@ import java.time.OffsetDateTime
 
 @Entity
 @Table(name = "local_tickets", indexes = [
-    Index(name = "idx_local_tickets_ticket_id", columnList = "ticket_id"),
-    Index(name = "idx_local_tickets_order_id", columnList = "order_id"),
+    Index(name = "idx_local_order_tickets_ticket_id", columnList = "ticket_id"),
+    Index(name = "idx_local_order_tickets_order_id", columnList = "order_id"),
 ])
 class LocalOrderTicketEntity(
 

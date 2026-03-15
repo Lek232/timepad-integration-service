@@ -11,7 +11,7 @@ class LocalOrderEntityUpdater {
     fun update(existing: LocalOrderEntity, new: LocalOrderEntity) {
         existing.apply {
             statusName = new.statusName
-            statusTitle = new.statusTitle
+            statusTitle = new.statusName.getDescription()
             mail = new.mail
             paymentAmount = new.paymentAmount
             eventId = new.eventId

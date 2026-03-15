@@ -1,12 +1,13 @@
 package com.dtech.timepadintegrationservice.model.entity.webhooks.order
 
+import com.dtech.timepadintegrationservice.model.dto.status.TicketStatus
 import jakarta.persistence.*
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
 
 @Entity
 @Table(name = "webhook_order", indexes = [
-    Index(name = "idx_hook_guid", columnList = "hook_guid"),
+    Index(name = "idx_webhook_order_hook_guid", columnList = "hook_guid"),
     Index(name = "idx_order_id_hook_triggered_at", columnList = "order_id, hook_triggered_at DESC" ),
 ])
 class OrderWebhookEntity(
@@ -28,7 +29,8 @@ class OrderWebhookEntity(
     var orderId: Long = 0,
 
     @Column(name = "status_name")
-    var statusName: String = "",
+    @Enumerated(EnumType.STRING)
+    var statusName: TicketStatus = TicketStatus.NOT_AVAILABLE,
 
     @Column(name = "status_title")
     var statusTitle: String = "",

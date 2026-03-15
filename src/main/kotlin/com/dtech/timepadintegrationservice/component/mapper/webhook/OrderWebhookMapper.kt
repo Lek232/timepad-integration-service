@@ -26,18 +26,16 @@ class OrderWebhookMapper {
             referrerSource = dto.referrer.source
             subscribedToNewsletter = dto.subscribedToNewsletter
             lastModifiedDate = OffsetDateTime.now()
-            // Маппинг коллекций
             answers.putAll(dto.answers)
             promocodes.putAll(dto.promocodes)
         }
-        // Маппинг билетов с явной ссылкой на orderEntity
+
         orderEntity.tickets = dto.tickets.map { ticketDto ->
             WebhookOrderTicketEntity().apply {
                 ticketId = ticketDto.id
                 number = ticketDto.number
                 priceNominal = ticketDto.priceNominal
                 personalLink = ticketDto.personalLink
-                // Ticket Type поля
                 ticketTypeId = ticketDto.ticketType.id
                 ticketTypeName = ticketDto.ticketType.name
                 ticketTypeDescription = ticketDto.ticketType.description
@@ -51,15 +49,12 @@ class OrderWebhookMapper {
                 ticketTypeAdPartnerProfit = ticketDto.ticketType.adPartnerProfit
                 ticketTypeSendPersonalLinks = ticketDto.ticketType.sendPersonalLinks
                 ticketTypeStatus = ticketDto.ticketType.status
-                // Codes
                 codeEan13 = ticketDto.codes.ean13
                 codeEan8 = ticketDto.codes.ean8
                 codePrinted = ticketDto.codes.printedCode
-                // Коллекции билета
                 answers.putAll(ticketDto.answers)
                 attendance.putAll(ticketDto.attendance)
                 place.putAll(ticketDto.place)
-                // Связь с заказом
                 order = orderEntity
             }
         }.toMutableList()

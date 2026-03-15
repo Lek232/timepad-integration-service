@@ -48,16 +48,15 @@ class TimepadService (
     fun processWebhookOrder(orderDto: OrderWebhookDto) {
         val newOrderEntity = orderWebhookMapper.toEntity(orderDto)
         val existingOrderEntity = orderWebhookRepo.findFirstByHookGuid(newOrderEntity.hookGuid)
-
         when {
             existingOrderEntity == null -> {
                 orderWebhookRepo.save(newOrderEntity)
-                log.info("New webhook order saved. Hook GUID: ${orderDto.hookGuid}")
+                log.debug("New webhook order saved. Hook GUID: ${orderDto.hookGuid}")
             }
 
             existingOrderEntity.hookTriggeredAt <= newOrderEntity.hookTriggeredAt -> {
                 orderUpdater.update(existingOrderEntity, newOrderEntity)
-                log.info("Webhook order updated. Hook GUID: ${orderDto.hookGuid}")
+                log.debug("Webhook order updated. Hook GUID: ${orderDto.hookGuid}")
             }
 
             else -> {
@@ -107,7 +106,7 @@ class TimepadService (
                     ticketWebhookRepo.save(existingTicketEntity)
                 }
             }
-            log.info("Ticket webhook SUCCESS. Hook GUID: ${ticketDto.hookGuid}")
+            log.debug("Ticket webhook SUCCESS. Hook GUID: ${ticketDto.hookGuid}")
         } catch (e: Exception) {
             log.warn("Ticket webhook ERROR: ${e.message}", e)
         }

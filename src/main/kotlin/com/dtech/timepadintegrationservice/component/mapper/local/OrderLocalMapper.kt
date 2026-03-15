@@ -14,7 +14,7 @@ class OrderLocalMapper {
             orderId = dto.id
             createdAt = dto.createdAt
             statusName = dto.status.name
-            statusTitle = dto.status.title
+            statusTitle = statusName.getDescription()
             mail = dto.mail
             paymentAmount = dto.payment.amount
             eventId = dto.event.id

@@ -6,7 +6,7 @@ import java.time.OffsetDateTime
 @Entity
 @Table(name = "webhook_order_tickets", indexes = [
     Index(name = "idx_webhook_ticket_id", columnList = "ticket_id"),
-    Index(name = "idx_webhook_order_guid", columnList = "order_hook_guid")
+    Index(name = "idx_webhook_order_tickets_guid", columnList = "order_hook_guid")
 ])
 class WebhookOrderTicketEntity(
 
@@ -19,7 +19,7 @@ class WebhookOrderTicketEntity(
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_hook_guid", referencedColumnName = "hook_guid")
-    var order: OrderWebhookEntity,
+    var order: OrderWebhookEntity? = null,
 
     @Column(name = "number")
     var number: String = "",

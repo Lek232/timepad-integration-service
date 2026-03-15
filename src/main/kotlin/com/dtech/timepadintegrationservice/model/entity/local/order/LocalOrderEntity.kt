@@ -1,11 +1,12 @@
 package com.dtech.timepadintegrationservice.model.entity.local.order
 
+import com.dtech.timepadintegrationservice.model.dto.status.TicketStatus
 import jakarta.persistence.*
 import java.time.OffsetDateTime
 
 @Entity
 @Table(name = "local_orders", indexes = [
-    Index(name = "idx_order_id", columnList = "order_id"),
+    Index(name = "idx_local_orders_order_id", columnList = "order_id"),
 ])
 class LocalOrderEntity(
 
@@ -20,7 +21,8 @@ class LocalOrderEntity(
     var createdAt: OffsetDateTime = OffsetDateTime.now(),
 
     @Column(name = "status_name")
-    var statusName: String = "",
+    @Enumerated(EnumType.STRING)
+    var statusName: TicketStatus = TicketStatus.NOT_AVAILABLE,
 
     @Column(name = "status_title")
     var statusTitle: String = "",

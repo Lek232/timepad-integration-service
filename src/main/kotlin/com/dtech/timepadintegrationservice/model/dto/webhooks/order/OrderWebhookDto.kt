@@ -1,5 +1,6 @@
 package com.dtech.timepadintegrationservice.model.dto.webhooks.order
 
+import com.dtech.timepadintegrationservice.model.dto.status.TicketStatus
 import com.fasterxml.jackson.annotation.JsonFormat
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import java.time.OffsetDateTime
@@ -43,7 +44,7 @@ data class OrderWebhookDto(
     @JsonIgnoreProperties(ignoreUnknown = true)
     data class Status(
         @JsonProperty("name")
-        val name: String = "",
+        val name: TicketStatus = TicketStatus.NOT_AVAILABLE,
         @JsonProperty("title")
         val title: String = ""
     )
