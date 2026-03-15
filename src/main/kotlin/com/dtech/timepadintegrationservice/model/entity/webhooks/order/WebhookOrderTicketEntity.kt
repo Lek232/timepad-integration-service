@@ -19,7 +19,7 @@ class WebhookOrderTicketEntity(
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_hook_guid", referencedColumnName = "hook_guid")
-    var order: OrderWebhookEntity? = null,
+    var order: OrderWebhookEntity,
 
     @Column(name = "number")
     var number: String = "",

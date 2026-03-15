@@ -5,7 +5,9 @@ import java.time.LocalDateTime
 import java.time.OffsetDateTime
 
 @Entity
-@Table(name = "webhooks_tickets")
+@Table(name = "webhooks_tickets", indexes = [
+    Index(name = "idx_hook_guid", columnList = "hook_guid"),
+])
 class TicketWebhookEntity(
 
     @Id
