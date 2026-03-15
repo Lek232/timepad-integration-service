@@ -50,10 +50,19 @@ enum class TicketStatus {
                 BOOKED_OFFLINE,
                 REJECTED,
                 INACTIVE,
+
+                PAID,
+                TRANSFER_PAYMENT,
+                PAID_UR,
+                NOTPAID,
+                DELETED
             )
 
             OK -> newStatus in setOf(
                 INACTIVE,
+                REJECTED,
+
+                DELETED,
             )
 
             BOOKED -> newStatus in setOf(
@@ -62,12 +71,25 @@ enum class TicketStatus {
                 PAID_UR,
                 NOTPAID,
                 INACTIVE,
-                DELETED
+                DELETED,
+
+                REJECTED,
+                RETURN_PAYMENT_REQUEST,
+                RETURN_PAYMENT_REJECT,
+                RETURN_ORG,
+                RETURN_TP,
+                RETURNED,
             )
 
             PAID -> newStatus in setOf(
                 RETURN_PAYMENT_REQUEST,
                 INACTIVE,
+
+                DELETED,
+                RETURN_PAYMENT_REJECT,
+                RETURN_ORG,
+                RETURN_TP,
+                RETURNED
             )
 
             NOTPAID -> newStatus in setOf(
@@ -77,35 +99,64 @@ enum class TicketStatus {
 
             REJECTED -> newStatus in setOf(
                 DELETED,
-                INACTIVE
+                INACTIVE,
+
+                OK,
             )
 
             BOOKED_OFFLINE -> newStatus in setOf(
                 PAID_OFFLINE,
                 NOTPAID,
                 INACTIVE,
+
+                RETURN_PAYMENT_REQUEST,
+                RETURN_PAYMENT_REJECT,
+                RETURNED,
+                DELETED,
             )
 
             PAID_OFFLINE -> newStatus in setOf(
                 RETURN_PAYMENT_REQUEST,
                 INACTIVE,
+
+                RETURN_PAYMENT_REJECT,
+                RETURNED,
+                DELETED,
             )
 
             PAID_UR -> newStatus in setOf(
                 RETURN_PAYMENT_REQUEST,
                 INACTIVE,
+
+                RETURN_PAYMENT_REJECT,
+                RETURN_ORG,
+                RETURN_TP,
+                RETURNED,
+                DELETED,
             )
 
             TRANSFER_PAYMENT -> newStatus in setOf(
                 RETURN_PAYMENT_REQUEST,
                 INACTIVE,
+
+                RETURN_PAYMENT_REJECT,
+                RETURN_ORG,
+                RETURN_TP,
+                RETURNED,
+                DELETED,
             )
 
             RETURN_PAYMENT_REQUEST -> newStatus in setOf(
                 RETURN_PAYMENT_REJECT,
                 RETURN_ORG,
                 RETURN_TP,
-                RETURNED
+                RETURNED,
+
+                TRANSFER_PAYMENT,
+                PAID_OFFLINE,
+                PAID,
+                PAID_UR,
+                DELETED,
             )
 
             RETURN_PAYMENT_REJECT -> newStatus in setOf(

@@ -34,35 +34,35 @@ class TimepadService (
 ) {
 
     @Async("timepadOrderTaskExecutor")
-    @Transactional
+    @Transactional(rollbackFor = [Exception::class])
     fun processOrderAsync(payload: String) {
         try {
             val orderDto = objectMapper.readValue(payload, OrderWebhookDto::class.java)
-            processWebhookOrder(orderDto)
+            val newOrderEntity = orderWebhookMapper.toEntity(orderDto)
+            val existingOrderEntity = orderWebhookRepo.findFirstByHookGuid(newOrderEntity.hookGuid)
+            when {
+                existingOrderEntity == null -> {
+                    orderWebhookRepo.save(newOrderEntity)
+                    log.debug("New webhook order saved. Hook GUID: ${orderDto.hookGuid}")
+                }
+
+                existingOrderEntity.hookTriggeredAt <= newOrderEntity.hookTriggeredAt -> {
+                    orderUpdater.update(existingOrderEntity, newOrderEntity)
+                    log.debug("Webhook order updated. Hook GUID: ${orderDto.hookGuid}")
+                }
+
+                else -> {
+                    log.info("Skipping outdated webhook. Current: ${existingOrderEntity.hookTriggeredAt}, " +
+                            "New: ${newOrderEntity.hookTriggeredAt}")
+                    return
+                }
+            }
+
             processLocalOrder(orderDto)
+
         } catch (e: Exception) {
             log.warn("Order ERROR: ${e.message}", e)
-        }
-    }
-
-    fun processWebhookOrder(orderDto: OrderWebhookDto) {
-        val newOrderEntity = orderWebhookMapper.toEntity(orderDto)
-        val existingOrderEntity = orderWebhookRepo.findFirstByHookGuid(newOrderEntity.hookGuid)
-        when {
-            existingOrderEntity == null -> {
-                orderWebhookRepo.save(newOrderEntity)
-                log.debug("New webhook order saved. Hook GUID: ${orderDto.hookGuid}")
-            }
-
-            existingOrderEntity.hookTriggeredAt <= newOrderEntity.hookTriggeredAt -> {
-                orderUpdater.update(existingOrderEntity, newOrderEntity)
-                log.debug("Webhook order updated. Hook GUID: ${orderDto.hookGuid}")
-            }
-
-            else -> {
-                log.info("Skipping outdated webhook. Current: ${existingOrderEntity.hookTriggeredAt}, " +
-                        "New: ${newOrderEntity.hookTriggeredAt}")
-            }
+            throw e
         }
     }
 
@@ -77,11 +77,17 @@ class TimepadService (
             }
 
             lastTriggeredWebhook != null && lastTriggeredWebhook.hookTriggeredAt <= orderDto.hookTriggeredAt -> {
+                val oldStatus = existingLocalOrderEntity.statusName
+
                 localOrderUpdater.update(existingLocalOrderEntity, newLocalOrderEntity)
                 orderLocalRepo.save(existingLocalOrderEntity)
-                log.info("Existing order updated. Order ID: ${orderDto.id}")
-            }
 
+                if (oldStatus != existingLocalOrderEntity.statusName) {
+                    log.info("Order ${orderDto.id} status changed: $oldStatus -> ${existingLocalOrderEntity.statusName}")
+                } else {
+                    log.info("Existing order updated (status unchanged). Order ID: ${orderDto.id}")
+                }
+            }
             else -> {
                 log.info("Skipping outdated webhook for order ID: ${orderDto.id}. " +
                         "Current: ${lastTriggeredWebhook?.hookTriggeredAt}, " +

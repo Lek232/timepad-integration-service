@@ -3,15 +3,26 @@ package com.dtech.timepadintegrationservice.service.updaters.local
 
 import com.dtech.timepadintegrationservice.model.entity.local.order.LocalOrderEntity
 import com.dtech.timepadintegrationservice.model.entity.local.order.LocalOrderTicketEntity
+import org.slf4j.Logger
 import org.springframework.stereotype.Service
 
 @Service
-class LocalOrderEntityUpdater {
+class LocalOrderEntityUpdater(
+    val log: Logger,
+) {
 
     fun update(existing: LocalOrderEntity, new: LocalOrderEntity) {
         existing.apply {
-            statusName = new.statusName
-            statusTitle = new.statusName.getDescription()
+            val currentStatus = this.statusName
+            val canTransition = currentStatus.canTransitionTo(new.statusName)
+
+            if (canTransition) {
+                this.statusName = new.statusName
+                this.statusTitle = new.statusName.getDescription()
+            } else if (currentStatus != new.statusName) {
+                log.warn("Invalid status transition Order ID: ${this.orderId}")
+                this.statusTitle = currentStatus.getDescription()
+            }
             mail = new.mail
             paymentAmount = new.paymentAmount
             eventId = new.eventId
