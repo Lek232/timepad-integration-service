@@ -59,6 +59,9 @@ class OrderWebhookEntity(
     @Column(name = "last_modified_date")
     var lastModifiedDate: OffsetDateTime = OffsetDateTime.now(),
 
+    @Column(name = "booking_ref")
+    var bookingRef: String? = null,
+
     @OneToMany(mappedBy = "order", cascade = [CascadeType.ALL], orphanRemoval = true)
     var tickets: MutableList<WebhookOrderTicketEntity> = mutableListOf(),
 

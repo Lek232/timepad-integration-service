@@ -18,6 +18,7 @@ class OrderLocalMapper {
             mail = dto.mail
             paymentAmount = dto.payment.amount
             eventId = dto.event.id
+            bookingRef = dto.bookingRef
             referrerCampaign = dto.referrer.campaign
             referrerMedium = dto.referrer.medium
             referrerSource = dto.referrer.source

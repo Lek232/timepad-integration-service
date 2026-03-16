@@ -29,6 +29,7 @@ class LocalOrderEntityUpdater(
             referrerCampaign = new.referrerCampaign
             referrerMedium = new.referrerMedium
             referrerSource = new.referrerSource
+            bookingRef = new.bookingRef
             subscribedToNewsletter = new.subscribedToNewsletter
             updateAnswers(new.answers)
             updatePromocodes(new.promocodes)

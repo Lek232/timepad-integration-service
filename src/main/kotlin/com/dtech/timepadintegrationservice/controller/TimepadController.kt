@@ -2,13 +2,10 @@ package com.dtech.timepadintegrationservice.controller
 
 import com.dtech.timepadintegrationservice.component.TimepadClient
 import com.dtech.timepadintegrationservice.component.exceptions.exceptionsHandling.OutputExceptionHandler
-import com.dtech.timepadintegrationservice.model.dto.order.Order
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PatchMapping
 import org.springframework.web.bind.annotation.PathVariable
-import org.springframework.web.bind.annotation.PostMapping
-import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 
@@ -31,17 +28,6 @@ class TimepadController (
     fun getEventById(@PathVariable("eventId") eventId: String): ResponseEntity<Any> =
         try{
             ResponseEntity.ok(timepadClient.getEvent(eventId))
-        } catch(e: Exception){
-            handler.handleOutputException(e)
-        }
-
-    @PostMapping("/{eventId}/orders")
-    fun postOrder(
-        @RequestBody order: Order,
-        @PathVariable("eventId") eventId: String
-    ): ResponseEntity<Any> =
-        try{
-            ResponseEntity.ok(timepadClient.postOrder(order, eventId))
         } catch(e: Exception){
             handler.handleOutputException(e)
         }

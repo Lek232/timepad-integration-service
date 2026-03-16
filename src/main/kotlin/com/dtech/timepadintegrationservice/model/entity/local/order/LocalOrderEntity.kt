@@ -36,6 +36,9 @@ class LocalOrderEntity(
     @Column(name = "event_id")
     var eventId: Long = 0,
 
+    @Column(name = "booking_ref")
+    var bookingRef: String? = null,
+
     @Column(name = "referrer_campaign")
     var referrerCampaign: String = "",
 

@@ -29,6 +29,8 @@ data class OrderWebhookDto(
     val event: Event,
     @JsonProperty("referrer")
     val referrer: Referrer,
+    @JsonProperty("meta")
+    val meta: Meta? = null,
     @JsonProperty("subscribed_to_newsletter")
     val subscribedToNewsletter: Boolean,
     @JsonProperty("hook_generated_at")
@@ -40,6 +42,11 @@ data class OrderWebhookDto(
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss.SSS")
     val hookTriggeredAt: LocalDateTime
 ) {
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    data class Meta(
+        @JsonProperty("aux")
+        val aux: Map<String, String>? = null
+    )
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     data class Status(
@@ -144,4 +151,7 @@ data class OrderWebhookDto(
         @JsonProperty("printed_code")
         val printedCode: String = ""
     )
+
+    val bookingRef: String?
+        get() = meta?.aux?.get("booking_ref")
 }

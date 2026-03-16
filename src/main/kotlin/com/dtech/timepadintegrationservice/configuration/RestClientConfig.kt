@@ -39,7 +39,7 @@ class RestClientConfig(
                 request.headers.add("X-Request-ID", requestId)
                 request.headers.add("X-Correlation-ID", correlationId)
 
-                log.info(
+                log.debug(
                     "Outgoing request: " +
                             "method = ${request.method}, " +
                             "url = $secretRemovedUrl, " +
@@ -51,7 +51,7 @@ class RestClientConfig(
                     val response = execution.execute(request, body)
                     val duration = System.currentTimeMillis() - startTime
 
-                    log.info(
+                    log.debug(
                         "Request completed: " +
                                 "method= ${request.method}, " +
                                 "url= $secretRemovedUrl, " +
