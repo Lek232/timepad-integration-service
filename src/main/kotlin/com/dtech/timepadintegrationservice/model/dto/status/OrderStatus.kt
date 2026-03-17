@@ -177,7 +177,7 @@ enum class OrderStatus {
         }
     }
 
-    fun getDescription(): String {
+    fun getTitle(): String {
         return when (this) {
             OK -> "ок"
             PAID -> "оплачено"

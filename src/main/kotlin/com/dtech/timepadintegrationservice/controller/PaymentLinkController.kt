@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController
 class PaymentLinkController(
     val orderLocalRepo: OrderLocalRepo,
 ) {
-    @GetMapping("/{orderId}/payment")
+    @GetMapping("/{orderId}")
     fun getPaymentLink(@PathVariable orderId: Long): ResponseEntity<Map<String, String>> {
         val order = orderLocalRepo.findFirstByOrderId(orderId)
             ?: return ResponseEntity.notFound().build()
@@ -26,7 +26,7 @@ class PaymentLinkController(
             ))
         } ?: ResponseEntity.status(HttpStatus.NOT_FOUND).body(mapOf(
             "error" to "Payment link not available",
-            "message" to "Ссылка на оплату отсутствует для заказа в статусе ${order.statusTitle}"
+            "message" to "Ссылка на оплату отсутствует для заказа ${order.orderId}"
         ))
     }
 }
