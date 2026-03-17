@@ -17,6 +17,7 @@ class OrderLocalMapper {
             statusTitle = statusName.getDescription()
             mail = dto.mail
             paymentAmount = dto.payment.amount
+            paymentLink = dto.payment.paymentLink
             eventId = dto.event.id
             bookingRef = dto.bookingRef
             referrerCampaign = dto.referrer.campaign

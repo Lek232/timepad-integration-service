@@ -1,4 +1,4 @@
-package com.dtech.timepadintegrationservice.component.exceptions.exceptionsHandling
+package com.dtech.timepadintegrationservice.component.exceptions.handler
 
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity

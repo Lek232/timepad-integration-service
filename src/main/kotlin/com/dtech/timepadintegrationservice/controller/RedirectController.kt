@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController
 @RestController
 @RequestMapping("/api/redirect")
 class RedirectController(
-    val url: RedirectService,
+    val redirect: RedirectService,
 ) {
 
     @GetMapping("/generated/url/event/{eventId}/user/{userId}")
@@ -19,8 +19,8 @@ class RedirectController(
         @PathVariable("userId") userId: Long
     ): ResponseEntity<Map<String, String>>{
 
-       val url = url.generateRedirectUrl(eventId, userId)
+       val url = redirect.generateRedirectUrl(eventId, userId)
 
-        return ResponseEntity.ok(mapOf("Url to order tickets for event" to url))
+       return ResponseEntity.ok(url)
     }
 }

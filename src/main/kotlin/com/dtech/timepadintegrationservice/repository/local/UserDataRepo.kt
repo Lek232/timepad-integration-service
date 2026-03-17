@@ -11,7 +11,7 @@ import org.springframework.stereotype.Repository
 @Repository
 interface UserDataRepo : JpaRepository <UserData, Long> {
 
-    fun getUserDataByUserId(userId: Long): UserData
+    fun getUserDataByUserId(userId: Long): UserData?
 
     @Modifying
     @Transactional

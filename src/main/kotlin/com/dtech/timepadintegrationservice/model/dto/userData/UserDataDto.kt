@@ -6,6 +6,6 @@ data class UserDataDto(
     val lastName: String,
     val email: String,
     val phone: String? = null,
-    val promoCodes: MutableList<String>? = null,
-    val bookRef: MutableList<String>? = null,
+    val promoCodes: List<String>? = null,
+    val bookRef: List<String>? = null,
 )

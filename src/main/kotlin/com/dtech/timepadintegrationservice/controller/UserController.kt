@@ -30,7 +30,8 @@ class UserController(
 
     @DeleteMapping("/{userId}")
     fun deleteUser(@PathVariable("userId") userId: Long){
-        ResponseEntity.ok(userDataRepo.deleteById(userId))
+        userDataRepo.deleteById(userId)
+        ResponseEntity.ok(mapOf("result" to "deleted"))
     }
 
     @GetMapping
@@ -41,7 +42,8 @@ class UserController(
 
     @GetMapping("/{userId}")
     fun getUserById(@PathVariable("userId") userId: Long): ResponseEntity<Any>{
-        val userDto = userDataRepo.getUserDataByUserId(userId).toDto()
+        val userDto = userDataRepo.getUserDataByUserId(userId)?.toDto()
+            ?: return ResponseEntity.notFound().build()
         return ResponseEntity.ok(userDto)
     }
 }

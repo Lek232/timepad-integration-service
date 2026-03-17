@@ -30,7 +30,6 @@ class WebhookOrderTicketEntity(
     @Column(name = "personal_link")
     var personalLink: Boolean = false,
 
-    // Ticket Type поля
     @Column(name = "ticket_type_id")
     var ticketTypeId: Long = 0,
 
@@ -70,7 +69,6 @@ class WebhookOrderTicketEntity(
     @Column(name = "ticket_type_status")
     var ticketTypeStatus: String = "",
 
-    // Codes
     @Column(name = "code_ean13")
     var codeEan13: String = "",
 
@@ -83,7 +81,8 @@ class WebhookOrderTicketEntity(
     @ElementCollection
     @CollectionTable(
         name = "webhook_order_ticket_answers",
-        joinColumns = [JoinColumn(name = "ticket_entity_id", referencedColumnName = "id")]
+        joinColumns = [JoinColumn(name = "ticket_entity_id", referencedColumnName = "id")],
+        indexes = [Index(name = "idx_webhook_order_ticket_answers_id", columnList = "ticket_entity_id")]
     )
     @MapKeyColumn(name = "answer_key")
     @Column(name = "answer_value", columnDefinition = "TEXT")
@@ -92,7 +91,8 @@ class WebhookOrderTicketEntity(
     @ElementCollection
     @CollectionTable(
         name = "webhook_order_ticket_attendance",
-        joinColumns = [JoinColumn(name = "ticket_entity_id", referencedColumnName = "id")]
+        joinColumns = [JoinColumn(name = "ticket_entity_id", referencedColumnName = "id")],
+        indexes = [Index(name = "idx_webhook_order_ticket_attendance_id", columnList = "ticket_entity_id")]
     )
     @MapKeyColumn(name = "attendance_key")
     @Column(name = "attendance_value", columnDefinition = "TEXT")
@@ -101,7 +101,8 @@ class WebhookOrderTicketEntity(
     @ElementCollection
     @CollectionTable(
         name = "webhook_order_ticket_place",
-        joinColumns = [JoinColumn(name = "ticket_entity_id", referencedColumnName = "id")]
+        joinColumns = [JoinColumn(name = "ticket_entity_id", referencedColumnName = "id")],
+        indexes = [Index(name = "idx_webhook_order_ticket_place_id", columnList = "ticket_entity_id")]
     )
     @MapKeyColumn(name = "place_key")
     @Column(name = "place_value", columnDefinition = "TEXT")

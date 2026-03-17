@@ -20,6 +20,7 @@ class OrderWebhookMapper {
             statusTitle = dto.status.title
             mail = dto.mail
             paymentAmount = dto.payment.amount
+            paymentLink = dto.payment.paymentLink
             eventId = dto.event.id
             bookingRef = dto.bookingRef
             referrerCampaign = dto.referrer.campaign
@@ -27,8 +28,8 @@ class OrderWebhookMapper {
             referrerSource = dto.referrer.source
             subscribedToNewsletter = dto.subscribedToNewsletter
             lastModifiedDate = OffsetDateTime.now()
-            answers.putAll(dto.answers)
-            promocodes.putAll(dto.promocodes)
+            answers.putAll(dto.answers.toMutableMap())
+            promocodes.putAll(dto.promocodes.toMutableMap())
         }
 
         orderEntity.tickets = dto.tickets.map { ticketDto ->
@@ -53,9 +54,9 @@ class OrderWebhookMapper {
                 codeEan13 = ticketDto.codes.ean13
                 codeEan8 = ticketDto.codes.ean8
                 codePrinted = ticketDto.codes.printedCode
-                answers.putAll(ticketDto.answers)
-                attendance.putAll(ticketDto.attendance)
-                place.putAll(ticketDto.place)
+                answers.putAll(ticketDto.answers.toMutableMap())
+                attendance.putAll(ticketDto.attendance.toMutableMap())
+                place.putAll(ticketDto.place.toMutableMap())
                 order = orderEntity
             }
         }.toMutableList()

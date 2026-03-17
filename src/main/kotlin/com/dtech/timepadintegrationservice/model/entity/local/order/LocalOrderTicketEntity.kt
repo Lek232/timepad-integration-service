@@ -94,6 +94,7 @@ class LocalOrderTicketEntity(
     @CollectionTable(
         name = "local_ticket_answers",
         joinColumns = [JoinColumn(name = "ticket_id", referencedColumnName = "ticket_id")],
+        indexes = [Index(name = "idx_local_ticket_answers_ticket_id", columnList = "ticket_id")]
     )
     @MapKeyColumn(name = "answer_key")
     @Column(name = "answer_value", columnDefinition = "TEXT")
@@ -102,7 +103,8 @@ class LocalOrderTicketEntity(
     @ElementCollection
     @CollectionTable(
         name = "local_ticket_attendance",
-        joinColumns = [JoinColumn(name = "ticket_id", referencedColumnName = "ticket_id")]
+        joinColumns = [JoinColumn(name = "ticket_id", referencedColumnName = "ticket_id")],
+        indexes = [Index(name = "idx_local_ticket_attendance_ticket_id", columnList = "ticket_id")]
     )
     @MapKeyColumn(name = "attendance_key")
     @Column(name = "attendance_value", columnDefinition = "TEXT")
@@ -111,7 +113,8 @@ class LocalOrderTicketEntity(
     @ElementCollection
     @CollectionTable(
         name = "local_ticket_place",
-        joinColumns = [JoinColumn(name = "ticket_id", referencedColumnName = "ticket_id")]
+        joinColumns = [JoinColumn(name = "ticket_id", referencedColumnName = "ticket_id")],
+        indexes = [Index(name = "idx_local_ticket_place_ticket_id", columnList = "ticket_id")]
     )
     @MapKeyColumn(name = "place_key")
     @Column(name = "place_value", columnDefinition = "TEXT")

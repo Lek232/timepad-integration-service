@@ -25,6 +25,7 @@ class LocalOrderEntityUpdater(
             }
             mail = new.mail
             paymentAmount = new.paymentAmount
+            paymentLink = new.paymentLink
             eventId = new.eventId
             referrerCampaign = new.referrerCampaign
             referrerMedium = new.referrerMedium

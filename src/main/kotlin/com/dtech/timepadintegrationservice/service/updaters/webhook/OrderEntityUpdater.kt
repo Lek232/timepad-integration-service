@@ -17,6 +17,7 @@ class OrderEntityUpdater {
             statusTitle = new.statusTitle
             mail = new.mail
             paymentAmount = new.paymentAmount
+            paymentLink = new.paymentLink
             eventId = new.eventId
             bookingRef = new.bookingRef
             referrerCampaign = new.referrerCampaign

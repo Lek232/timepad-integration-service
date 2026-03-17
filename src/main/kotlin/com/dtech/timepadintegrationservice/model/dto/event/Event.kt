@@ -154,7 +154,7 @@ data class TicketType(
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class Question(
     @JsonProperty("field_id")
-    val rawFieldId: Any = 0,
+    val fieldId: String = "",
     @JsonProperty("name")
     val name: String = "",
     @JsonProperty("comment")
@@ -169,21 +169,7 @@ data class Question(
     val isForEveryVisitor: Boolean = false,
     @JsonProperty("meta")
     val meta: Meta = Meta()
-){
-
-    val fieldId: Int
-        get() = when (rawFieldId) {
-            is Int -> rawFieldId
-            is String -> if (rawFieldId == "mail") -1 else rawFieldId.toIntOrNull() ?: 0
-            else -> 0
-        }
-
-    val isEmailField: Boolean
-        get() = rawFieldId == "mail"
-
-    val originalFieldId: Any
-        get() = rawFieldId
-}
+)
 
 enum class QuestionType {
     @JsonProperty("text")

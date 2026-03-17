@@ -16,6 +16,7 @@ import org.springframework.scheduling.annotation.Async
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import tools.jackson.databind.ObjectMapper
+import java.time.LocalDateTime
 
 @Service
 
@@ -58,7 +59,7 @@ class TimepadService (
                 }
             }
 
-            processLocalOrder(orderDto)
+            processLocalOrder(orderDto, newOrderEntity.hookTriggeredAt)
 
         } catch (e: Exception) {
             log.warn("Order ERROR: ${e.message}", e)
@@ -66,17 +67,16 @@ class TimepadService (
         }
     }
 
-    fun processLocalOrder(orderDto: OrderWebhookDto) {
+    fun processLocalOrder(orderDto: OrderWebhookDto, lastTriggeredAt: LocalDateTime) {
         val newLocalOrderEntity = orderLocalMapper.toEntity(orderDto)
         val existingLocalOrderEntity = orderLocalRepo.findFirstByOrderId(newLocalOrderEntity.orderId)
-        val lastTriggeredWebhook = orderWebhookRepo.findFirstByOrderIdOrderByHookTriggeredAtDesc(newLocalOrderEntity.orderId)
         when {
             existingLocalOrderEntity == null -> {
                 orderLocalRepo.save(newLocalOrderEntity)
                 log.info("New local order created. Order ID: ${orderDto.id}")
             }
 
-            lastTriggeredWebhook != null && lastTriggeredWebhook.hookTriggeredAt <= orderDto.hookTriggeredAt -> {
+            lastTriggeredAt <= orderDto.hookTriggeredAt -> {
                 val oldStatus = existingLocalOrderEntity.statusName
 
                 localOrderUpdater.update(existingLocalOrderEntity, newLocalOrderEntity)
@@ -90,14 +90,14 @@ class TimepadService (
             }
             else -> {
                 log.info("Skipping outdated webhook for order ID: ${orderDto.id}. " +
-                        "Current: ${lastTriggeredWebhook?.hookTriggeredAt}, " +
+                        "Current: $lastTriggeredAt, " +
                         "New: ${orderDto.hookTriggeredAt}")
             }
         }
     }
 
     @Async("timepadTicketTaskExecutor")
-    @Transactional
+    @Transactional(rollbackFor = [Exception::class])
     fun processTicketAsync(payload: String) {
         try {
             val ticketDto = objectMapper.readValue(payload, TicketWebhookDto::class.java)
@@ -115,6 +115,7 @@ class TimepadService (
             log.debug("Ticket webhook SUCCESS. Hook GUID: ${ticketDto.hookGuid}")
         } catch (e: Exception) {
             log.warn("Ticket webhook ERROR: ${e.message}", e)
+            throw e
         }
     }
 }

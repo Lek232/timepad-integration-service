@@ -4,7 +4,10 @@ import com.dtech.timepadintegrationservice.model.dto.userData.UserDataDto
 import jakarta.persistence.*
 
 @Entity
-@Table(name = "users")
+@Table(name = "users", indexes = [
+    Index(name = "idx_users_user_id", columnList = "id"),
+    Index(name = "idx_local_orders_booking_ref", columnList = "booking_ref"),
+])
 class UserData (
 
     @Id
@@ -22,14 +25,16 @@ class UserData (
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(
         name = "user_promo_codes",
-        joinColumns = [JoinColumn(name = "user_id")]
+        joinColumns = [JoinColumn(name = "user_id")],
+        indexes = [Index(name = "idx_user_promo_codes_user_id", columnList = "user_id")]
     )
     @Column(name = "promo_code")
     var promoCode: MutableList<String>? = null,
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(
         name = "user_book_refs",
-        joinColumns = [JoinColumn(name = "user_id")]
+        joinColumns = [JoinColumn(name = "user_id")],
+        indexes = [Index(name = "idx_user_book_refs_user_id", columnList = "user_id")]
     )
     @Column(name = "book_refs")
     var bookRef: MutableList<String>? = null
@@ -41,8 +46,8 @@ class UserData (
             lastName = this.lastName,
             email = this.email,
             phone = this.phone,
-            promoCodes = this.promoCode,
-            bookRef = this.bookRef,
+            promoCodes = this.promoCode?.toList(),
+            bookRef = this.bookRef?.toList(),
         )
 
 }

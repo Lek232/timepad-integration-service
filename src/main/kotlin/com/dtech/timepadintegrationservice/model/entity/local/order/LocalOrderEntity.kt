@@ -1,6 +1,6 @@
 package com.dtech.timepadintegrationservice.model.entity.local.order
 
-import com.dtech.timepadintegrationservice.model.dto.status.TicketStatus
+import com.dtech.timepadintegrationservice.model.dto.status.OrderStatus
 import jakarta.persistence.*
 import java.time.OffsetDateTime
 
@@ -22,7 +22,7 @@ class LocalOrderEntity(
 
     @Column(name = "status_name")
     @Enumerated(EnumType.STRING)
-    var statusName: TicketStatus = TicketStatus.NOT_AVAILABLE,
+    var statusName: OrderStatus = OrderStatus.NOT_AVAILABLE,
 
     @Column(name = "status_title")
     var statusTitle: String = "",
@@ -32,6 +32,9 @@ class LocalOrderEntity(
 
     @Column(name = "payment_amount")
     var paymentAmount: Double = 0.0,
+
+    @Column(name = "payment_link")
+    var paymentLink: String? = null,
 
     @Column(name = "event_id")
     var eventId: Long = 0,
@@ -57,7 +60,8 @@ class LocalOrderEntity(
     @ElementCollection
     @CollectionTable(
         name = "local_order_answers",
-        joinColumns = [JoinColumn(name = "order_id")]
+        joinColumns = [JoinColumn(name = "order_id")],
+        indexes = [Index(name = "idx_local_order_answers_order_id", columnList = "order_id")]
     )
     @MapKeyColumn(name = "answer_key")
     @Column(name = "answer_value", columnDefinition = "TEXT")
@@ -66,7 +70,8 @@ class LocalOrderEntity(
     @ElementCollection
     @CollectionTable(
         name = "local_order_promocodes",
-        joinColumns = [JoinColumn(name = "order_id")]
+        joinColumns = [JoinColumn(name = "order_id")],
+        indexes = [Index(name = "idx_local_order_promocodes_order_id", columnList = "order_id")]
     )
     @MapKeyColumn(name = "promocode_key")
     @Column(name = "promocode_value", columnDefinition = "TEXT")

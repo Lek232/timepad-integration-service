@@ -1,6 +1,6 @@
 package com.dtech.timepadintegrationservice.model.dto.webhooks.order
 
-import com.dtech.timepadintegrationservice.model.dto.status.TicketStatus
+import com.dtech.timepadintegrationservice.model.dto.status.OrderStatus
 import com.fasterxml.jackson.annotation.JsonFormat
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import java.time.OffsetDateTime
@@ -20,11 +20,11 @@ data class OrderWebhookDto(
     @JsonProperty("payment")
     val payment: Payment,
     @JsonProperty("tickets")
-    val tickets: MutableList<Ticket>,
+    val tickets: List<Ticket>,
     @JsonProperty("answers")
-    val answers: MutableMap<String, String> = mutableMapOf(),
+    val answers: Map<String, String> = emptyMap(),
     @JsonProperty("promocodes")
-    val promocodes: MutableMap<String, String> = mutableMapOf(),
+    val promocodes: Map<String, String> = emptyMap(),
     @JsonProperty("event")
     val event: Event,
     @JsonProperty("referrer")
@@ -51,7 +51,7 @@ data class OrderWebhookDto(
     @JsonIgnoreProperties(ignoreUnknown = true)
     data class Status(
         @JsonProperty("name")
-        val name: TicketStatus = TicketStatus.NOT_AVAILABLE,
+        val name: OrderStatus = OrderStatus.NOT_AVAILABLE,
         @JsonProperty("title")
         val title: String = ""
     )
@@ -83,13 +83,13 @@ data class OrderWebhookDto(
         @JsonProperty("price_nominal")
         val priceNominal: String = "",
         @JsonProperty("answers")
-        val answers: MutableMap<String, String> = mutableMapOf(),
+        val answers: Map<String, String> = emptyMap(),
         @JsonProperty("ticket_type")
         val ticketType: TicketTypeDto = TicketTypeDto(),
         @JsonProperty("attendance")
-        val attendance: MutableMap<String, String> = mutableMapOf(),
+        val attendance: Map<String, String> = emptyMap(),
         @JsonProperty("place")
-        val place: MutableMap<String, String> = mutableMapOf(),
+        val place: Map<String, String> = emptyMap(),
         @JsonProperty("codes")
         val codes: Codes = Codes(),
         @JsonProperty("personal_link")

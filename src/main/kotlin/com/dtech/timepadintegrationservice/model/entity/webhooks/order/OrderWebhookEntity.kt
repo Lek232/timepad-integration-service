@@ -1,6 +1,6 @@
 package com.dtech.timepadintegrationservice.model.entity.webhooks.order
 
-import com.dtech.timepadintegrationservice.model.dto.status.TicketStatus
+import com.dtech.timepadintegrationservice.model.dto.status.OrderStatus
 import jakarta.persistence.*
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
@@ -8,7 +8,7 @@ import java.time.OffsetDateTime
 @Entity
 @Table(name = "webhook_order", indexes = [
     Index(name = "idx_webhook_order_hook_guid", columnList = "hook_guid"),
-    Index(name = "idx_order_id_hook_triggered_at", columnList = "order_id, hook_triggered_at DESC" ),
+    Index(name = "idx_order_id_hook_triggered_at", columnList = "order_id, hook_triggered_at DESC"),
 ])
 class OrderWebhookEntity(
 
@@ -30,7 +30,7 @@ class OrderWebhookEntity(
 
     @Column(name = "status_name")
     @Enumerated(EnumType.STRING)
-    var statusName: TicketStatus = TicketStatus.NOT_AVAILABLE,
+    var statusName: OrderStatus = OrderStatus.NOT_AVAILABLE,
 
     @Column(name = "status_title")
     var statusTitle: String = "",
@@ -40,6 +40,9 @@ class OrderWebhookEntity(
 
     @Column(name = "payment_amount")
     var paymentAmount: Double = 0.0,
+
+    @Column(name = "payment_link")
+    var paymentLink: String? = null,
 
     @Column(name = "event_id")
     var eventId: Long = 0,
@@ -68,7 +71,8 @@ class OrderWebhookEntity(
     @ElementCollection
     @CollectionTable(
         name = "webhook_order_answers",
-        joinColumns = [JoinColumn(name = "order_hook_guid", referencedColumnName = "hook_guid")]
+        joinColumns = [JoinColumn(name = "order_hook_guid", referencedColumnName = "hook_guid")],
+        indexes = [Index(name = "idx_webhook_order_answers_guid", columnList = "order_hook_guid")]
     )
     @MapKeyColumn(name = "answer_key")
     @Column(name = "answer_value", columnDefinition = "TEXT")
@@ -77,7 +81,8 @@ class OrderWebhookEntity(
     @ElementCollection
     @CollectionTable(
         name = "webhook_order_promocodes",
-        joinColumns = [JoinColumn(name = "order_hook_guid", referencedColumnName = "hook_guid")]
+        joinColumns = [JoinColumn(name = "order_hook_guid", referencedColumnName = "hook_guid")],
+        indexes = [Index(name = "idx_webhook_order_promocodes_guid", columnList = "order_hook_guid")]
     )
     @MapKeyColumn(name = "promocode_key")
     @Column(name = "promocode_value", columnDefinition = "TEXT")

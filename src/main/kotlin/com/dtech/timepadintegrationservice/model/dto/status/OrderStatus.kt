@@ -2,7 +2,7 @@ package com.dtech.timepadintegrationservice.model.dto.status
 
 import com.fasterxml.jackson.annotation.JsonProperty
 
-enum class TicketStatus {
+enum class OrderStatus {
 
     @JsonProperty("ok")
     OK,
@@ -41,7 +41,7 @@ enum class TicketStatus {
 
     NOT_AVAILABLE;
 
-    fun canTransitionTo(newStatus: TicketStatus): Boolean {
+    fun canTransitionTo(newStatus: OrderStatus): Boolean {
         return when (this) {
 
             PENDING -> newStatus in setOf(

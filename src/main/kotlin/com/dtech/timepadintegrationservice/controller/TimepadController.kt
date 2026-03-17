@@ -1,7 +1,7 @@
 package com.dtech.timepadintegrationservice.controller
 
 import com.dtech.timepadintegrationservice.component.TimepadClient
-import com.dtech.timepadintegrationservice.component.exceptions.exceptionsHandling.OutputExceptionHandler
+import com.dtech.timepadintegrationservice.component.exceptions.handler.OutputExceptionHandler
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PatchMapping
