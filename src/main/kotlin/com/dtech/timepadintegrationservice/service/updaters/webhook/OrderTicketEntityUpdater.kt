@@ -12,8 +12,6 @@ class OrderTicketEntityUpdater {
             number = new.number
             priceNominal = new.priceNominal
             personalLink = new.personalLink
-
-            // Ticket Type поля
             ticketTypeId = new.ticketTypeId
             ticketTypeName = new.ticketTypeName
             ticketTypeDescription = new.ticketTypeDescription
@@ -27,13 +25,10 @@ class OrderTicketEntityUpdater {
             ticketTypeAdPartnerProfit = new.ticketTypeAdPartnerProfit
             ticketTypeSendPersonalLinks = new.ticketTypeSendPersonalLinks
             ticketTypeStatus = new.ticketTypeStatus
-
-            // Codes
             codeEan13 = new.codeEan13
             codeEan8 = new.codeEan8
             codePrinted = new.codePrinted
 
-            // Обновляем коллекции
             updateAnswers(new.answers)
             updateAttendance(new.attendance)
             updatePlace(new.place)
@@ -56,15 +51,12 @@ class OrderTicketEntityUpdater {
     }
 }
 
-// Вспомогательный метод в WebhookOrderTicketEntity
 fun WebhookOrderTicketEntity.copyForOrder(newOrder: OrderWebhookEntity): WebhookOrderTicketEntity {
     return WebhookOrderTicketEntity().apply {
         ticketId = this@copyForOrder.ticketId
         number = this@copyForOrder.number
         priceNominal = this@copyForOrder.priceNominal
         personalLink = this@copyForOrder.personalLink
-
-        // Ticket Type поля
         ticketTypeId = this@copyForOrder.ticketTypeId
         ticketTypeName = this@copyForOrder.ticketTypeName
         ticketTypeDescription = this@copyForOrder.ticketTypeDescription
@@ -78,18 +70,12 @@ fun WebhookOrderTicketEntity.copyForOrder(newOrder: OrderWebhookEntity): Webhook
         ticketTypeAdPartnerProfit = this@copyForOrder.ticketTypeAdPartnerProfit
         ticketTypeSendPersonalLinks = this@copyForOrder.ticketTypeSendPersonalLinks
         ticketTypeStatus = this@copyForOrder.ticketTypeStatus
-
-        // Codes
         codeEan13 = this@copyForOrder.codeEan13
         codeEan8 = this@copyForOrder.codeEan8
         codePrinted = this@copyForOrder.codePrinted
-
-        // Коллекции
         answers.putAll(this@copyForOrder.answers)
         attendance.putAll(this@copyForOrder.attendance)
         place.putAll(this@copyForOrder.place)
-
-        // Связь с новым заказом
         order = newOrder
     }
 }

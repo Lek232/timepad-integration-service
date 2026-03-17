@@ -9,7 +9,6 @@ class OrderEntityUpdater {
 
     fun update(existing: OrderWebhookEntity, new: OrderWebhookEntity) {
         existing.apply {
-            // Обновляем простые поля
             hookGeneratedAt = new.hookGeneratedAt
             hookTriggeredAt = new.hookTriggeredAt
             createdAt = new.createdAt
@@ -26,7 +25,6 @@ class OrderEntityUpdater {
             subscribedToNewsletter = new.subscribedToNewsletter
             lastModifiedDate = new.lastModifiedDate
 
-            // Обновляем коллекции
             updateAnswers(new.answers)
             updatePromocodes(new.promocodes)
             updateTickets(new.tickets)
@@ -51,12 +49,10 @@ class OrderEntityUpdater {
         newTickets.forEach { newTicket ->
             val existingTicket = existingTicketsMap[newTicket.ticketId]
             if (existingTicket != null) {
-                // Обновляем существующий билет
                 OrderTicketEntityUpdater().update(existingTicket, newTicket)
                 updatedTickets.add(existingTicket)
                 existingTicketsMap.remove(newTicket.ticketId)
             } else {
-                // Добавляем новый билет
                 val ticketCopy = newTicket.copyForOrder(this)
                 updatedTickets.add(ticketCopy)
             }

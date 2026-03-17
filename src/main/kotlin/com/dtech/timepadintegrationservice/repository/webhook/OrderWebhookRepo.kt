@@ -8,6 +8,4 @@ import org.springframework.stereotype.Repository
 interface OrderWebhookRepo : JpaRepository<OrderWebhookEntity, Long> {
 
     fun findFirstByHookGuid(hookGuid: String): OrderWebhookEntity?
-
-    fun findFirstByOrderIdOrderByHookTriggeredAtDesc(orderId: Long): OrderWebhookEntity?
 }

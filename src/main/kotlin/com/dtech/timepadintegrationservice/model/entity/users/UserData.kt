@@ -6,7 +6,6 @@ import jakarta.persistence.*
 @Entity
 @Table(name = "users", indexes = [
     Index(name = "idx_users_user_id", columnList = "id"),
-    Index(name = "idx_local_orders_booking_ref", columnList = "booking_ref"),
 ])
 class UserData (
 
@@ -22,6 +21,7 @@ class UserData (
     var email: String,
     @Column(name = "phone")
     var phone: String? = null,
+
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(
         name = "user_promo_codes",
@@ -30,6 +30,7 @@ class UserData (
     )
     @Column(name = "promo_code")
     var promoCode: MutableList<String>? = null,
+
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(
         name = "user_book_refs",

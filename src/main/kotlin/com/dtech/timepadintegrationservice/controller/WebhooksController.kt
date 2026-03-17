@@ -24,13 +24,4 @@ class WebhooksController(
         val type = "order"
         return handling.webhookHandling(payload, signatureHeader, webhooksConfig.orderSecretPhrase, type)
     }
-
-    @PostMapping("/ticket")
-    fun handleTicketWebhook(
-        @RequestBody payload: String,
-        @RequestHeader("X-Hub-Signature") signatureHeader: String?
-    ): ResponseEntity<String> {
-        val type = "ticket"
-        return handling.webhookHandling(payload, signatureHeader,webhooksConfig.ticketSecretPhrase, type)
-    }
 }

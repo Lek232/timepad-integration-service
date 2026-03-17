@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController
 class PaymentLinkController(
     val orderLocalRepo: OrderLocalRepo,
 ) {
-    @GetMapping("/{orderId}/payment-link")
+    @GetMapping("/{orderId}/payment")
     fun getPaymentLink(@PathVariable orderId: Long): ResponseEntity<Map<String, String>> {
         val order = orderLocalRepo.findFirstByOrderId(orderId)
             ?: return ResponseEntity.notFound().build()

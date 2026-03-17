@@ -2,14 +2,10 @@ package com.dtech.timepadintegrationservice.service
 
 import com.dtech.timepadintegrationservice.component.mapper.local.OrderLocalMapper
 import com.dtech.timepadintegrationservice.component.mapper.webhook.OrderWebhookMapper
-import com.dtech.timepadintegrationservice.component.mapper.webhook.TicketWebhookMapper
 import com.dtech.timepadintegrationservice.service.updaters.webhook.OrderEntityUpdater
-import com.dtech.timepadintegrationservice.service.updaters.webhook.TicketEntityUpdater
 import com.dtech.timepadintegrationservice.model.dto.webhooks.order.OrderWebhookDto
-import com.dtech.timepadintegrationservice.model.dto.webhooks.ticket.TicketWebhookDto
 import com.dtech.timepadintegrationservice.repository.local.OrderLocalRepo
 import com.dtech.timepadintegrationservice.repository.webhook.OrderWebhookRepo
-import com.dtech.timepadintegrationservice.repository.webhook.TicketWebhookRepo
 import com.dtech.timepadintegrationservice.service.updaters.local.LocalOrderEntityUpdater
 import org.slf4j.Logger
 import org.springframework.scheduling.annotation.Async
@@ -23,14 +19,11 @@ import java.time.LocalDateTime
 class TimepadService (
     private val objectMapper: ObjectMapper,
     val orderWebhookMapper: OrderWebhookMapper,
-    val ticketWebhookMapper: TicketWebhookMapper,
     val orderLocalMapper: OrderLocalMapper,
     val log: Logger,
     val orderWebhookRepo: OrderWebhookRepo,
-    val ticketWebhookRepo: TicketWebhookRepo,
     val orderLocalRepo: OrderLocalRepo,
     val orderUpdater: OrderEntityUpdater,
-    val ticketUpdater: TicketEntityUpdater,
     val localOrderUpdater: LocalOrderEntityUpdater,
 ) {
 
@@ -93,29 +86,6 @@ class TimepadService (
                         "Current: $lastTriggeredAt, " +
                         "New: ${orderDto.hookTriggeredAt}")
             }
-        }
-    }
-
-    @Async("timepadTicketTaskExecutor")
-    @Transactional(rollbackFor = [Exception::class])
-    fun processTicketAsync(payload: String) {
-        try {
-            val ticketDto = objectMapper.readValue(payload, TicketWebhookDto::class.java)
-            val newTicketEntity = ticketWebhookMapper.toTicketEntity(ticketDto)
-            val existingTicketEntity = ticketWebhookRepo.findFirstByHookGuid(newTicketEntity.hookGuid)
-            when {
-                existingTicketEntity == null ->{
-                    ticketWebhookRepo.save(newTicketEntity)
-                }
-                existingTicketEntity.hookGeneratedAt <= newTicketEntity.hookGeneratedAt -> {
-                    ticketUpdater.update(existingTicketEntity, newTicketEntity)
-                    ticketWebhookRepo.save(existingTicketEntity)
-                }
-            }
-            log.debug("Ticket webhook SUCCESS. Hook GUID: ${ticketDto.hookGuid}")
-        } catch (e: Exception) {
-            log.warn("Ticket webhook ERROR: ${e.message}", e)
-            throw e
         }
     }
 }

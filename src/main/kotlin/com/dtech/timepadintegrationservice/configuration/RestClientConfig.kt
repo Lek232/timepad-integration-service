@@ -84,7 +84,6 @@ class RestClientConfig(
             "token", "access_token", "refresh_token", "api_key", "apikey",
             "secret", "client_secret", "authorization", "auth"
         )
-
         tokenPatterns.forEach { param ->
             cleanUrl = cleanUrl.replace(Regex(
                 "([?&])$param=([^&]*)"),

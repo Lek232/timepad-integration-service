@@ -2,7 +2,6 @@ package com.dtech.timepadintegrationservice.service
 
 import com.dtech.timepadintegrationservice.component.TimepadClient
 import com.dtech.timepadintegrationservice.repository.local.UserDataRepo
-import jakarta.transaction.Transactional
 import org.springframework.stereotype.Service
 import org.springframework.web.util.UriComponentsBuilder
 import java.util.UUID

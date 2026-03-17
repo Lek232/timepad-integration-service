@@ -25,7 +25,6 @@ class WebhookHandling (
 
             when(type){
                 "order" -> timepadWebhookService.processOrderAsync(payload)
-                "ticket" -> timepadWebhookService.processTicketAsync(payload)
             }
             ResponseEntity.ok("Webhook accepted and processing")
 

@@ -26,19 +26,8 @@ class AsyncConfig(
         }
     }
 
-    @Bean(name = ["timepadTicketTaskExecutor"])
-    fun timepadTicketTaskExecutor(): Executor {
-        return ThreadPoolTaskExecutor().apply {
-            corePoolSize = 2
-            maxPoolSize = 5
-            queueCapacity = 100
-            setThreadNamePrefix("TimepadTicketAsync-")
-            initialize()
-        }
-    }
-
     override fun getAsyncUncaughtExceptionHandler(): AsyncUncaughtExceptionHandler {
-        return AsyncUncaughtExceptionHandler { ex, method, params ->
+        return AsyncUncaughtExceptionHandler { ex, method, _ ->
             log.error("Асинхронная ошибка в методе ${method.name}: ${ex.message}")
         }
     }
