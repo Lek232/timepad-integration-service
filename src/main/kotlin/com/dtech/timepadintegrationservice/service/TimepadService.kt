@@ -5,6 +5,7 @@ import com.dtech.timepadintegrationservice.component.mapper.webhook.OrderWebhook
 import com.dtech.timepadintegrationservice.service.updaters.webhook.OrderEntityUpdater
 import com.dtech.timepadintegrationservice.model.dto.webhooks.order.OrderWebhookDto
 import com.dtech.timepadintegrationservice.repository.local.OrderLocalRepo
+import com.dtech.timepadintegrationservice.repository.local.UserOrderRelationRepo
 import com.dtech.timepadintegrationservice.repository.webhook.OrderWebhookRepo
 import com.dtech.timepadintegrationservice.service.updaters.local.LocalOrderEntityUpdater
 import org.slf4j.Logger
@@ -25,6 +26,7 @@ class TimepadService (
     val orderLocalRepo: OrderLocalRepo,
     val orderUpdater: OrderEntityUpdater,
     val localOrderUpdater: LocalOrderEntityUpdater,
+    val userOrderRelationRepo: UserOrderRelationRepo,
 ) {
 
     @Async("timepadOrderTaskExecutor")
@@ -63,10 +65,22 @@ class TimepadService (
     fun processLocalOrder(orderDto: OrderWebhookDto, lastTriggeredAt: LocalDateTime) {
         val newLocalOrderEntity = orderLocalMapper.toEntity(orderDto)
         val existingLocalOrderEntity = orderLocalRepo.findFirstByOrderId(newLocalOrderEntity.orderId)
+
         when {
             existingLocalOrderEntity == null -> {
                 orderLocalRepo.save(newLocalOrderEntity)
                 log.info("New local order created. Order ID: ${orderDto.id}")
+
+                orderDto.bookingRef?.let { bookingRef ->
+                    val relation = userOrderRelationRepo.findFirstByBookingRef(bookingRef)
+                    if (relation != null) {
+                        relation.orderId = orderDto.id
+                        userOrderRelationRepo.save(relation)
+                        log.info("Linked order ${orderDto.id} to user ${relation.userId} via bookingRef $bookingRef")
+                    } else {
+                        log.warn("Received webhook with unknown bookingRef: $bookingRef")
+                    }
+                }
             }
 
             lastTriggeredAt <= orderDto.hookTriggeredAt -> {
@@ -79,6 +93,17 @@ class TimepadService (
                     log.info("Order ${orderDto.id} status changed: $oldStatus -> ${existingLocalOrderEntity.statusName}")
                 } else {
                     log.info("Existing order updated (status unchanged). Order ID: ${orderDto.id}")
+                }
+                if (existingLocalOrderEntity.bookingRef == null && orderDto.bookingRef != null) {
+                    existingLocalOrderEntity.bookingRef = orderDto.bookingRef
+                    orderDto.bookingRef?.let { bookingRef ->
+                        val relation = userOrderRelationRepo.findFirstByBookingRef(bookingRef)
+                        if (relation != null) {
+                            relation.orderId = orderDto.id
+                            userOrderRelationRepo.save(relation)
+                            log.info("Linked existing order ${orderDto.id} to user ${relation.userId}")
+                        }
+                    }
                 }
             }
             else -> {

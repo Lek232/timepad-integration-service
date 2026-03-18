@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 
 @RestController
-@RequestMapping("/api/timepad-service-controller/events")
+@RequestMapping("/api/events")
 class TimepadController (
     val timepadClient: TimepadClient,
     val handler: OutputExceptionHandler
@@ -25,7 +25,7 @@ class TimepadController (
         }
 
     @GetMapping("/{eventId}")
-    fun getEventById(@PathVariable("eventId") eventId: String): ResponseEntity<Any> =
+    fun getEventById(@PathVariable("eventId") eventId: Long): ResponseEntity<Any> =
         try{
             ResponseEntity.ok(timepadClient.getEvent(eventId))
         } catch(e: Exception){
@@ -34,8 +34,8 @@ class TimepadController (
 
     @PatchMapping("/{eventId}/orders/{orderId}/approve")
     fun approveOrder(
-        @PathVariable("eventId") eventId: String,
-        @PathVariable("orderId") orderId: String
+        @PathVariable("eventId") eventId: Long,
+        @PathVariable("orderId") orderId: Long
     ): ResponseEntity<Any> =
         try{
             ResponseEntity.ok(timepadClient.approveOrder(eventId, orderId))
@@ -45,8 +45,8 @@ class TimepadController (
 
     @PatchMapping("/{eventId}/orders/{orderId}/reject")
     fun rejectOrder(
-        @PathVariable("eventId") eventId: String,
-        @PathVariable("orderId") orderId: String
+        @PathVariable("eventId") eventId: Long,
+        @PathVariable("orderId") orderId: Long
     ): ResponseEntity<Any> =
         try{
             ResponseEntity.ok(timepadClient.rejectOrder(eventId, orderId))
@@ -56,8 +56,8 @@ class TimepadController (
 
     @PatchMapping("/{eventId}/orders/{orderId}/delete")
     fun deleteOrder(
-        @PathVariable("eventId") eventId: String,
-        @PathVariable("orderId") orderId: String
+        @PathVariable("eventId") eventId: Long,
+        @PathVariable("orderId") orderId: Long
     ): ResponseEntity<Any> =
         try{
             ResponseEntity.ok(timepadClient.deleteOrder(eventId, orderId))

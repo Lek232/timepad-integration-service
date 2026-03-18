@@ -13,14 +13,14 @@ class RedirectController(
     val redirect: RedirectService,
 ) {
 
-    @GetMapping("/generated/url/event/{eventId}/user/{userId}")
+    @GetMapping("/event/{eventId}/user/{userId}")
     fun getRedirectUrl(
-        @PathVariable("eventId") eventId: String,
+        @PathVariable("eventId") eventId: Long,
         @PathVariable("userId") userId: Long
     ): ResponseEntity<Map<String, String>>{
 
        val url = redirect.generateRedirectUrl(eventId, userId)
 
-       return ResponseEntity.ok(url)
+       return ResponseEntity.ok(mapOf("Link to order tickets to event" to url))
     }
 }

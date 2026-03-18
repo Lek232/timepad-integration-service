@@ -4,9 +4,7 @@ import com.dtech.timepadintegrationservice.model.dto.userData.UserDataDto
 import jakarta.persistence.*
 
 @Entity
-@Table(name = "users", indexes = [
-    Index(name = "idx_users_user_id", columnList = "id"),
-])
+@Table(name = "users")
 class UserData (
 
     @Id

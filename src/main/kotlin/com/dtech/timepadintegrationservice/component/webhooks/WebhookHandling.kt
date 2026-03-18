@@ -16,7 +16,7 @@ class WebhookHandling (
     val log: Logger,
 ) {
 
-    fun webhookHandling(payload: String, signatureHeader: String?, secret: String, type: String): ResponseEntity<String>{
+    fun webhookHandling(payload: String, signatureHeader: String?, secret: String, type: String): ResponseEntity<Any>{
         if (signatureHeader == null || !isSignatureValid(payload, signatureHeader, secret)) {
             log.warn("Webhook от Timepad для /$type отклонен: неверная подпись или заголовок отсутствует.")
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Invalid signature")
@@ -30,7 +30,7 @@ class WebhookHandling (
 
         } catch (e: Exception) {
             log.warn("Ошибка при проверке вебхука заказа ${e.message}")
-            ResponseEntity.ok("Webhook accepted")
+            ResponseEntity.internalServerError().build()
         }
     }
 

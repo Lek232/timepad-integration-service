@@ -29,9 +29,9 @@ class UserController(
     }
 
     @DeleteMapping("/{userId}")
-    fun deleteUser(@PathVariable("userId") userId: Long){
+    fun deleteUser(@PathVariable("userId") userId: Long): ResponseEntity<Map<String, String>>{
         userDataRepo.deleteById(userId)
-        ResponseEntity.ok(mapOf("result" to "deleted"))
+        return ResponseEntity.ok(mapOf("result" to "deleted"))
     }
 
     @GetMapping

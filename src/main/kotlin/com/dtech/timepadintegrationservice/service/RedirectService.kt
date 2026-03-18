@@ -1,7 +1,9 @@
 package com.dtech.timepadintegrationservice.service
 
 import com.dtech.timepadintegrationservice.component.TimepadClient
+import com.dtech.timepadintegrationservice.model.entity.users.UserOrderRelationEntity
 import com.dtech.timepadintegrationservice.repository.local.UserDataRepo
+import com.dtech.timepadintegrationservice.repository.local.UserOrderRelationRepo
 import org.springframework.stereotype.Service
 import org.springframework.web.util.UriComponentsBuilder
 import java.util.UUID
@@ -10,16 +12,23 @@ import java.util.UUID
 class RedirectService (
     val client: TimepadClient,
     val userDataRepo: UserDataRepo,
+    val userOrderRelationRepo: UserOrderRelationRepo,
 ){
 
-    fun generateRedirectUrl(eventId: String, userId: Long): Map<String,String>{
+    fun generateRedirectUrl(eventId: Long, userId: Long): String{
         val event =  client.getEvent(eventId)
         val eventUrl = event.url
         val bookRef = UUID.randomUUID().toString()
         val userDataDto = userDataRepo.getUserDataByUserId(userId)?.toDto()
-            ?: return mapOf("Link to order tickets for unknown user to event ${event.name}"
-                    to eventUrl
-            )
+            ?: return  eventUrl
+
+        val relation = UserOrderRelationEntity(
+            bookingRef = bookRef,
+            userId = userId,
+            eventId = eventId
+        )
+        userOrderRelationRepo.save(relation)
+
         val url = UriComponentsBuilder.fromUriString(eventUrl)
             .queryParam("twf_prefill_attendees[0][name]", userDataDto.firstName)
             .queryParam("twf_prefill_attendees[0][surname]", userDataDto.lastName)
@@ -39,9 +48,6 @@ class RedirectService (
 
         userDataRepo.addBookRef(userId, bookRef)
 
-        return mapOf("Link to order tickets for " +
-                    "${userDataDto.firstName} ${userDataDto.lastName} " +
-                    "to event ${event.name}" to url
-        )
+        return url
     }
 }

@@ -28,7 +28,7 @@ class TimepadClient(
             .body(EventsList::class.java)
             ?: EventsList()
 
-    fun getEvent(eventId: String): Event =
+    fun getEvent(eventId: Long): Event =
         client.restClient()
             .get()
             .uri("/v1/events/${eventId}")
@@ -36,7 +36,7 @@ class TimepadClient(
             .body(Event::class.java)
             ?: Event()
 
-    fun approveOrder(eventId: String, orderId: String){
+    fun approveOrder(eventId: Long, orderId: Long){
         client.restClient()
             .patch()
             .uri("/v1/events/${eventId}/orders/${orderId}/approve")
@@ -44,7 +44,7 @@ class TimepadClient(
             .toBodilessEntity()
     }
 
-    fun rejectOrder(eventId: String, orderId: String){
+    fun rejectOrder(eventId: Long, orderId: Long){
         client.restClient()
             .patch()
             .uri("/v1/events/${eventId}/orders/${orderId}/reject")
@@ -52,7 +52,7 @@ class TimepadClient(
             .toBodilessEntity()
     }
 
-    fun deleteOrder(eventId: String, orderId: String){
+    fun deleteOrder(eventId: Long, orderId: Long){
         client.restClient()
             .patch()
             .uri("/v1/events/${eventId}/orders/${orderId}/delete")
