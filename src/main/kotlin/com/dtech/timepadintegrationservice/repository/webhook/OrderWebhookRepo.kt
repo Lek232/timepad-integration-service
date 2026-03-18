@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.stereotype.Repository
 
 @Repository
-interface OrderWebhookRepo : JpaRepository<OrderWebhookEntity, Long> {
+interface OrderWebhookRepo : JpaRepository<OrderWebhookEntity, String> {
 
     fun findFirstByHookGuid(hookGuid: String): OrderWebhookEntity?
 }
