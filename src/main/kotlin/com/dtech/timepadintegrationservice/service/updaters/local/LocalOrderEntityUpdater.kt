@@ -1,6 +1,7 @@
 package com.dtech.timepadintegrationservice.service.updaters.local
 
 
+import com.dtech.timepadintegrationservice.model.dto.status.OrderStatus
 import com.dtech.timepadintegrationservice.model.entity.local.order.LocalOrderEntity
 import com.dtech.timepadintegrationservice.model.entity.local.order.LocalOrderTicketEntity
 import org.slf4j.Logger
@@ -11,65 +12,109 @@ class LocalOrderEntityUpdater(
     val log: Logger,
 ) {
 
-    fun update(existing: LocalOrderEntity, new: LocalOrderEntity) {
-        existing.apply {
-            updateSimpleFields(new)
-            updateAnswers(new.answers)
-            updatePromocodes(new.promocodes)
-            updateTickets(new.tickets)
-        }
+    fun update(existing: LocalOrderEntity, new: LocalOrderEntity): LocalOrderEntity {
+        val (newStatus, newStatusTitle) = determineNewStatus(existing.statusName, new.statusName, existing.orderId)
+
+        return existing.copy(
+            statusName = newStatus,
+            statusTitle = newStatusTitle,
+            mail = new.mail,
+            paymentAmount = new.paymentAmount,
+            paymentLink = new.paymentLink,
+            eventId = new.eventId,
+            bookingRef = existing.bookingRef ?: new.bookingRef,
+            referrerCampaign = new.referrerCampaign,
+            referrerMedium = new.referrerMedium,
+            referrerSource = new.referrerSource,
+            subscribedToNewsletter = new.subscribedToNewsletter,
+            answers = new.answers.toMutableMap(),
+            promocodes = new.promocodes.toMutableMap(),
+            tickets = updateTickets(existing.tickets, new.tickets, existing)
+        )
     }
 
-    private fun LocalOrderEntity.updateSimpleFields(new: LocalOrderEntity){
-        val currentStatus = this.statusName
-        val canTransition = currentStatus.canTransitionTo(new.statusName)
-
-        if (canTransition) {
-            this.statusName = new.statusName
-            this.statusTitle = new.statusName.getTitle()
-        } else if (currentStatus != new.statusName) {
-            log.warn("Invalid status transition Order ID: ${this.orderId}")
-            this.statusTitle = currentStatus.getTitle()
-        }
-        mail = new.mail
-        paymentAmount = new.paymentAmount
-        paymentLink = new.paymentLink
-        eventId = new.eventId
-        referrerCampaign = new.referrerCampaign
-        referrerMedium = new.referrerMedium
-        referrerSource = new.referrerSource
-        bookingRef = new.bookingRef
-        subscribedToNewsletter = new.subscribedToNewsletter
-    }
-
-    private fun LocalOrderEntity.updateAnswers(newAnswers: Map<String, String>) {
-        if (this.answers != newAnswers) {
-            this.answers.clear()
-            this.answers.putAll(newAnswers)
-        }
-    }
-
-    private fun LocalOrderEntity.updatePromocodes(newPromocodes: Map<String, String>) {
-        if (this.promocodes != newPromocodes) {
-            this.promocodes.clear()
-            this.promocodes.putAll(newPromocodes)
-        }
-    }
-
-    private fun LocalOrderEntity.updateTickets(newTickets: List<LocalOrderTicketEntity>) {
-        val ticketsToRemove = this.tickets.filter { existing ->
-            newTickets.none { it.ticketId == existing.ticketId }
-        }
-
-        this.tickets.removeAll(ticketsToRemove)
-
-        newTickets.forEach { newTicket ->
-            val existingTicket = this.tickets.find { it.ticketId == newTicket.ticketId }
-            if (existingTicket != null) {
-                LocalOrderTicketEntityUpdater().update(existingTicket, newTicket)
-            } else {
-                this.tickets.add(newTicket.copyForOrder(this))
+    private fun determineNewStatus(
+        currentStatus: OrderStatus,
+        newStatus: OrderStatus,
+        orderId: Long
+    ): Pair<OrderStatus, String> {
+        return if (currentStatus.canTransitionTo(newStatus)) {
+            newStatus to newStatus.getTitle()
+        } else {
+            if (currentStatus != newStatus) {
+                log.warn("Invalid status transition Order ID: $orderId from $currentStatus to $newStatus")
             }
+            currentStatus to currentStatus.getTitle()
         }
+    }
+
+    private fun updateTickets(
+        existingTickets: List<LocalOrderTicketEntity>,
+        newTickets: List<LocalOrderTicketEntity>,
+        order: LocalOrderEntity
+    ): MutableList<LocalOrderTicketEntity> {
+        val existingTicketMap = existingTickets.associateBy { it.ticketId }
+
+        return newTickets.map { newTicket ->
+            val existing = existingTicketMap[newTicket.ticketId]
+
+            if (existing != null) {
+                LocalOrderTicketEntity(
+                    id = existing.id,
+                    ticketId = existing.ticketId,
+                    order = order,
+                    number = newTicket.number,
+                    priceNominal = newTicket.priceNominal,
+                    personalLink = newTicket.personalLink,
+                    ticketTypeId = newTicket.ticketTypeId,
+                    ticketTypeName = newTicket.ticketTypeName,
+                    ticketTypeDescription = newTicket.ticketTypeDescription,
+                    ticketTypePrice = newTicket.ticketTypePrice,
+                    ticketTypeStatus = newTicket.ticketTypeStatus,
+                    ticketTypeBuyAmountMin = newTicket.ticketTypeBuyAmountMin,
+                    ticketTypeBuyAmountMax = newTicket.ticketTypeBuyAmountMax,
+                    ticketTypeIsPromocodeLocked = newTicket.ticketTypeIsPromocodeLocked,
+                    ticketTypeRemaining = newTicket.ticketTypeRemaining,
+                    ticketTypeSaleEndsAt = newTicket.ticketTypeSaleEndsAt,
+                    ticketTypeIsActive = newTicket.ticketTypeIsActive,
+                    ticketTypeAdPartnerProfit = newTicket.ticketTypeAdPartnerProfit,
+                    ticketTypeSendPersonalLinks = newTicket.ticketTypeSendPersonalLinks,
+                    codeEan13 = newTicket.codeEan13,
+                    codeEan8 = newTicket.codeEan8,
+                    codePrinted = newTicket.codePrinted,
+                    answers = newTicket.answers.toMutableMap(),
+                    attendance = newTicket.attendance.toMutableMap(),
+                    place = newTicket.place.toMutableMap()
+                )
+            } else {
+                LocalOrderTicketEntity(
+                    id = 0,
+                    ticketId = newTicket.ticketId,
+                    order = order,
+                    number = newTicket.number,
+                    priceNominal = newTicket.priceNominal,
+                    personalLink = newTicket.personalLink,
+                    ticketTypeId = newTicket.ticketTypeId,
+                    ticketTypeName = newTicket.ticketTypeName,
+                    ticketTypeDescription = newTicket.ticketTypeDescription,
+                    ticketTypePrice = newTicket.ticketTypePrice,
+                    ticketTypeStatus = newTicket.ticketTypeStatus,
+                    ticketTypeBuyAmountMin = newTicket.ticketTypeBuyAmountMin,
+                    ticketTypeBuyAmountMax = newTicket.ticketTypeBuyAmountMax,
+                    ticketTypeIsPromocodeLocked = newTicket.ticketTypeIsPromocodeLocked,
+                    ticketTypeRemaining = newTicket.ticketTypeRemaining,
+                    ticketTypeSaleEndsAt = newTicket.ticketTypeSaleEndsAt,
+                    ticketTypeIsActive = newTicket.ticketTypeIsActive,
+                    ticketTypeAdPartnerProfit = newTicket.ticketTypeAdPartnerProfit,
+                    ticketTypeSendPersonalLinks = newTicket.ticketTypeSendPersonalLinks,
+                    codeEan13 = newTicket.codeEan13,
+                    codeEan8 = newTicket.codeEan8,
+                    codePrinted = newTicket.codePrinted,
+                    answers = newTicket.answers.toMutableMap(),
+                    attendance = newTicket.attendance.toMutableMap(),
+                    place = newTicket.place.toMutableMap()
+                )
+            }
+        }.toMutableList()
     }
 }

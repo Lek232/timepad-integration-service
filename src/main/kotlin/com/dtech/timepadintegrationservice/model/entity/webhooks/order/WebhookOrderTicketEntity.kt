@@ -8,75 +8,75 @@ import java.time.OffsetDateTime
     Index(name = "idx_webhook_ticket_id", columnList = "ticket_id"),
     Index(name = "idx_webhook_order_tickets_guid", columnList = "order_hook_guid")
 ])
-class WebhookOrderTicketEntity(
+data class WebhookOrderTicketEntity(
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    var id: Long = 0,
+    val id: Long,
 
     @Column(name = "ticket_id", nullable = false)
-    var ticketId: Long = 0,
+    val ticketId: Long,
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_hook_guid", referencedColumnName = "hook_guid")
-    var order: OrderWebhookEntity? = null,
+    val order: OrderWebhookEntity?,
 
     @Column(name = "number")
-    var number: String = "",
+    val number: String,
 
     @Column(name = "price_nominal")
-    var priceNominal: String = "",
+    val priceNominal: String,
 
     @Column(name = "personal_link")
-    var personalLink: Boolean = false,
+    val personalLink: Boolean,
 
     @Column(name = "ticket_type_id")
-    var ticketTypeId: Long = 0,
+    val ticketTypeId: Long,
 
     @Column(name = "ticket_type_name")
-    var ticketTypeName: String = "",
+    val ticketTypeName: String,
 
     @Column(name = "ticket_type_description", length = 1000)
-    var ticketTypeDescription: String = "",
+    val ticketTypeDescription: String,
 
     @Column(name = "ticket_type_price")
-    var ticketTypePrice: Double = 0.0,
+    val ticketTypePrice: Double,
 
     @Column(name = "ticket_type_buy_amount_min")
-    var ticketTypeBuyAmountMin: Int = 0,
+    val ticketTypeBuyAmountMin: Int,
 
     @Column(name = "ticket_type_buy_amount_max")
-    var ticketTypeBuyAmountMax: Int = 0,
+    val ticketTypeBuyAmountMax: Int,
 
     @Column(name = "ticket_type_is_promocode_locked")
-    var ticketTypeIsPromocodeLocked: Boolean = false,
+    val ticketTypeIsPromocodeLocked: Boolean,
 
     @Column(name = "ticket_type_remaining")
-    var ticketTypeRemaining: Int = 0,
+    val ticketTypeRemaining: Int,
 
     @Column(name = "ticket_type_sale_ends_at")
-    var ticketTypeSaleEndsAt: OffsetDateTime? = null,
+    val ticketTypeSaleEndsAt: OffsetDateTime?,
 
     @Column(name = "ticket_type_is_active")
-    var ticketTypeIsActive: Boolean = false,
+    val ticketTypeIsActive: Boolean,
 
     @Column(name = "ticket_type_ad_partner_profit")
-    var ticketTypeAdPartnerProfit: Double = 0.0,
+    val ticketTypeAdPartnerProfit: Double,
 
     @Column(name = "ticket_type_send_personal_links")
-    var ticketTypeSendPersonalLinks: Boolean = false,
+    val ticketTypeSendPersonalLinks: Boolean,
 
     @Column(name = "ticket_type_status")
-    var ticketTypeStatus: String = "",
+    val ticketTypeStatus: String,
 
     @Column(name = "code_ean13")
-    var codeEan13: String = "",
+    val codeEan13: String,
 
     @Column(name = "code_ean8")
-    var codeEan8: String = "",
+    val codeEan8: String,
 
     @Column(name = "code_printed")
-    var codePrinted: String = "",
+    val codePrinted: String,
 
     @ElementCollection
     @CollectionTable(
@@ -86,7 +86,7 @@ class WebhookOrderTicketEntity(
     )
     @MapKeyColumn(name = "answer_key")
     @Column(name = "answer_value", columnDefinition = "TEXT")
-    var answers: MutableMap<String, String> = mutableMapOf(),
+    val answers: MutableMap<String, String>,
 
     @ElementCollection
     @CollectionTable(
@@ -96,7 +96,7 @@ class WebhookOrderTicketEntity(
     )
     @MapKeyColumn(name = "attendance_key")
     @Column(name = "attendance_value", columnDefinition = "TEXT")
-    var attendance: MutableMap<String, String> = mutableMapOf(),
+    val attendance: MutableMap<String, String>,
 
     @ElementCollection
     @CollectionTable(
@@ -106,5 +106,5 @@ class WebhookOrderTicketEntity(
     )
     @MapKeyColumn(name = "place_key")
     @Column(name = "place_value", columnDefinition = "TEXT")
-    var place: MutableMap<String, String> = mutableMapOf()
+    val place: MutableMap<String, String>
 )

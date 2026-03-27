@@ -1,7 +1,6 @@
 package com.dtech.timepadintegrationservice.controller
 
 import com.dtech.timepadintegrationservice.component.webhooks.WebhookHandling
-import com.dtech.timepadintegrationservice.configuration.WebhooksConfig
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
@@ -13,7 +12,6 @@ import org.springframework.web.bind.annotation.RestController
 @RequestMapping("/api/webhooks")
 class WebhooksController(
     val handling: WebhookHandling,
-    val webhooksConfig: WebhooksConfig,
 ) {
 
     @PostMapping("/order")
@@ -22,6 +20,6 @@ class WebhooksController(
         @RequestHeader("X-Hub-Signature") signatureHeader: String?
     ): ResponseEntity<String> {
         val type = "order"
-        return handling.webhookHandling(payload, signatureHeader, webhooksConfig.orderSecretPhrase, type)
+        return handling.webhookHandling(payload, signatureHeader,  type)
     }
 }

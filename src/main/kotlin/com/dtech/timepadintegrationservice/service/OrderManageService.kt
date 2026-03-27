@@ -15,14 +15,14 @@ class OrderManageService(
     fun getOrderUserRelation(userId: Long): List<Map<String, String>> {
         val relations = userOrderRelationRepo.findAllByUserId(userId)
         val result = relations.map { relation ->
-            val order = relation.orderId.takeIf { it != 0L }?.let {
+            val order = relation.orderId.takeIf { it != null }?.let {
                 orderLocalRepo.findFirstByOrderId(it)
             }
             mapOf(
                 "bookingRef" to relation.bookingRef,
                 "eventId" to relation.eventId.toString(),
                 "createdAt" to relation.createdAt.toString(),
-                "orderId" to relation.orderId.toString(),
+                "orderId" to (relation.orderId?.toString() ?: ""),
                 "orderStatus" to (order?.statusName?.name ?: ""),
                 "paymentLink" to (order?.paymentLink ?: "")
             )

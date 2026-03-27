@@ -1,10 +1,11 @@
 package com.dtech.timepadintegrationservice.service
 
-import com.dtech.timepadintegrationservice.component.mapper.local.OrderLocalMapper
-import com.dtech.timepadintegrationservice.component.mapper.webhook.OrderWebhookMapper
+import com.dtech.timepadintegrationservice.service.mapper.local.OrderLocalMapper
+import com.dtech.timepadintegrationservice.service.mapper.webhook.OrderWebhookMapper
 import com.dtech.timepadintegrationservice.service.updaters.webhook.OrderEntityUpdater
 import com.dtech.timepadintegrationservice.model.dto.webhooks.order.OrderWebhookDto
 import com.dtech.timepadintegrationservice.repository.local.OrderLocalRepo
+import com.dtech.timepadintegrationservice.repository.local.OrderLocalTicketRepo
 import com.dtech.timepadintegrationservice.repository.local.UserOrderRelationRepo
 import com.dtech.timepadintegrationservice.repository.webhook.OrderWebhookRepo
 import com.dtech.timepadintegrationservice.service.updaters.local.LocalOrderEntityUpdater
@@ -24,6 +25,7 @@ class TimepadService (
     val log: Logger,
     val orderWebhookRepo: OrderWebhookRepo,
     val orderLocalRepo: OrderLocalRepo,
+    val orderLocalTicketRepo: OrderLocalTicketRepo,
     val orderUpdater: OrderEntityUpdater,
     val localOrderUpdater: LocalOrderEntityUpdater,
     val userOrderRelationRepo: UserOrderRelationRepo,
@@ -68,17 +70,23 @@ class TimepadService (
 
         when {
             existingLocalOrderEntity == null -> {
-                orderLocalRepo.save(newLocalOrderEntity)
+                val orderWithoutTickets = newLocalOrderEntity.copy(tickets = mutableListOf())
+                val savedOrder = orderLocalRepo.save(orderWithoutTickets)
+
+                val tickets = orderLocalMapper.toTicketEntity(savedOrder, orderDto)
+
+                orderLocalTicketRepo.saveAll(tickets)
+
                 log.info("New local order created. Order ID: ${orderDto.id}")
 
                 orderDto.bookingRef?.let { bookingRef ->
                     val relation = userOrderRelationRepo.findFirstByBookingRef(bookingRef)
                     if (relation != null) {
-                        relation.orderId = orderDto.id
-                        userOrderRelationRepo.save(relation)
+                        val updatedRelation = relation.copy(orderId = orderDto.id)
+                        userOrderRelationRepo.save(updatedRelation)
                         log.info("Linked order ${orderDto.id} to user ${relation.userId} via bookingRef $bookingRef")
                     } else {
-                        log.warn("Received webhook with unknown bookingRef: $bookingRef")
+                        log.info("Received webhook with unknown bookingRef: $bookingRef")
                     }
                 }
             }
@@ -86,21 +94,21 @@ class TimepadService (
             lastTriggeredAt <= orderDto.hookTriggeredAt -> {
                 val oldStatus = existingLocalOrderEntity.statusName
 
-                localOrderUpdater.update(existingLocalOrderEntity, newLocalOrderEntity)
-                orderLocalRepo.save(existingLocalOrderEntity)
+                val updatedEntity = localOrderUpdater.update(existingLocalOrderEntity, newLocalOrderEntity)
+                orderLocalRepo.save(updatedEntity)
 
-                if (oldStatus != existingLocalOrderEntity.statusName) {
-                    log.info("Order ${orderDto.id} status changed: $oldStatus -> ${existingLocalOrderEntity.statusName}")
+                if (oldStatus != updatedEntity.statusName) {
+                    log.info("Order ${orderDto.id} status changed: $oldStatus -> ${updatedEntity.statusName}")
                 } else {
                     log.info("Existing order updated (status unchanged). Order ID: ${orderDto.id}")
                 }
+
                 if (existingLocalOrderEntity.bookingRef == null && orderDto.bookingRef != null) {
-                    existingLocalOrderEntity.bookingRef = orderDto.bookingRef
                     orderDto.bookingRef?.let { bookingRef ->
                         val relation = userOrderRelationRepo.findFirstByBookingRef(bookingRef)
                         if (relation != null) {
-                            relation.orderId = orderDto.id
-                            userOrderRelationRepo.save(relation)
+                            val updatedRelation = relation.copy(orderId = orderDto.id)
+                            userOrderRelationRepo.save(updatedRelation)
                             log.info("Linked existing order ${orderDto.id} to user ${relation.userId}")
                         }
                     }

@@ -102,6 +102,7 @@ enum class OrderStatus {
                 INACTIVE,
 
                 OK,
+                BOOKED,
             )
 
             BOOKED_OFFLINE -> newStatus in setOf(

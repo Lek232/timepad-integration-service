@@ -8,23 +8,36 @@ import java.time.LocalDateTime
         Index(name = "idx_user_order_relations_booking_ref", columnList = "bookingRef"),
         Index(name = "idx_user_order_relations_user_id", columnList = "userId")
 ])
-class UserOrderRelationEntity(
+data class UserOrderRelationEntity(
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    var id: Long = 0,
+    val id: Long,
 
     @Column(name = "booking_ref", nullable = false, unique = true)
-    var bookingRef: String = "",
+    val bookingRef: String,
 
     @Column(name = "user_id", nullable = false)
-    var userId: Long = 0,
+    val userId: Long,
 
     @Column(name = "event_id", nullable = false)
-    var eventId: Long = 0,
+    val eventId: Long,
 
-    @Column(name = "order_id", nullable = false)
-    var orderId: Long = 0,
+    @Column(name = "order_id", )
+    val orderId: Long?,
 
     @Column(name = "created_at", nullable = false)
-    var createdAt: LocalDateTime = LocalDateTime.now(),
-)
+    val createdAt: LocalDateTime,
+){
+    constructor(
+        bookingRef: String,
+        userId: Long,
+        eventId: Long,
+    ) : this(
+        bookingRef = bookingRef,
+        userId = userId,
+        eventId = eventId,
+        createdAt = LocalDateTime.now(),
+        id = 0,
+        orderId = null,
+    )
+}

@@ -9,54 +9,54 @@ import java.time.OffsetDateTime
     Index(name = "idx_local_orders_order_id", columnList = "order_id"),
     Index(name = "idx_local_orders_event_id", columnList = "event_id"),
 ])
-class LocalOrderEntity(
+data class LocalOrderEntity(
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    var id: Long = 0,
+    val id: Long,
 
     @Column(name = "order_id", nullable = false, unique = true)
-    var orderId: Long = 0,
+    val orderId: Long,
 
     @Column(name = "created_at", nullable = false)
-    var createdAt: OffsetDateTime = OffsetDateTime.now(),
+    val createdAt: OffsetDateTime,
 
     @Column(name = "status_name")
     @Enumerated(EnumType.STRING)
-    var statusName: OrderStatus = OrderStatus.NOT_AVAILABLE,
+    val statusName: OrderStatus,
 
     @Column(name = "status_title")
-    var statusTitle: String = "",
+    val statusTitle: String,
 
     @Column(name = "mail", nullable = false)
-    var mail: String = "",
+    val mail: String,
 
     @Column(name = "payment_amount")
-    var paymentAmount: Double = 0.0,
+    val paymentAmount: Double,
 
     @Column(name = "payment_link")
-    var paymentLink: String? = null,
+    val paymentLink: String?,
 
     @Column(name = "event_id")
-    var eventId: Long = 0,
+    val eventId: Long,
 
     @Column(name = "booking_ref")
-    var bookingRef: String? = null,
+    val bookingRef: String?,
 
     @Column(name = "referrer_campaign")
-    var referrerCampaign: String = "",
+    val referrerCampaign: String,
 
     @Column(name = "referrer_medium")
-    var referrerMedium: String = "",
+    val referrerMedium: String,
 
     @Column(name = "referrer_source")
-    var referrerSource: String = "",
+    val referrerSource: String,
 
     @Column(name = "subscribed_to_newsletter")
-    var subscribedToNewsletter: Boolean = false,
+    val subscribedToNewsletter: Boolean,
 
     @OneToMany(mappedBy = "order", cascade = [CascadeType.ALL], orphanRemoval = true)
-    var tickets: MutableList<LocalOrderTicketEntity> = mutableListOf(),
+    val tickets: MutableList<LocalOrderTicketEntity>,
 
     @ElementCollection
     @CollectionTable(
@@ -66,7 +66,7 @@ class LocalOrderEntity(
     )
     @MapKeyColumn(name = "answer_key")
     @Column(name = "answer_value", columnDefinition = "TEXT")
-    var answers: MutableMap<String, String> = mutableMapOf(),
+    val answers: MutableMap<String, String>,
 
     @ElementCollection
     @CollectionTable(
@@ -76,5 +76,42 @@ class LocalOrderEntity(
     )
     @MapKeyColumn(name = "promocode_key")
     @Column(name = "promocode_value", columnDefinition = "TEXT")
-    var promocodes: MutableMap<String, String> = mutableMapOf()
-)
+    val promocodes: MutableMap<String, String>
+){
+    constructor(
+        orderId: Long,
+        createdAt: OffsetDateTime,
+        statusName: OrderStatus,
+        statusTitle: String,
+        mail: String,
+        paymentAmount: Double,
+        paymentLink: String?,
+        eventId: Long,
+        bookingRef: String?,
+        referrerCampaign: String,
+        referrerMedium: String,
+        referrerSource: String,
+        subscribedToNewsletter: Boolean,
+        tickets: MutableList<LocalOrderTicketEntity>,
+        answers: MutableMap<String, String>,
+        promocodes: MutableMap<String, String>
+    ) : this(
+        id = 0,
+        orderId = orderId,
+        createdAt = createdAt,
+        statusName = statusName,
+        statusTitle = statusTitle,
+        mail = mail,
+        paymentAmount = paymentAmount,
+        paymentLink = paymentLink,
+        eventId = eventId,
+        bookingRef = bookingRef,
+        referrerCampaign = referrerCampaign,
+        referrerMedium = referrerMedium,
+        referrerSource = referrerSource,
+        subscribedToNewsletter = subscribedToNewsletter,
+        tickets = tickets,
+        answers = answers,
+        promocodes = promocodes
+    )
+}

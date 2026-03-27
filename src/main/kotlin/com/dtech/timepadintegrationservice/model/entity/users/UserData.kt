@@ -5,20 +5,20 @@ import jakarta.persistence.*
 
 @Entity
 @Table(name = "users")
-class UserData (
+data class UserData (
 
     @Id
     @GeneratedValue(GenerationType.IDENTITY)
     @Column(name = "id")
-    var userId: Long = 0,
+    val userId: Long,
     @Column(name = "first_name")
-    var firstName: String,
+    val firstName: String,
     @Column(name = "last_name")
-    var lastName: String,
+    val lastName: String,
     @Column(name = "email")
-    var email: String,
+    val email: String,
     @Column(name = "phone")
-    var phone: String? = null,
+    val phone: String?,
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(
@@ -27,7 +27,7 @@ class UserData (
         indexes = [Index(name = "idx_user_promo_codes_user_id", columnList = "user_id")]
     )
     @Column(name = "promo_code")
-    var promoCode: MutableList<String>? = null,
+    val promoCode: MutableList<String>?,
 
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(
@@ -36,8 +36,23 @@ class UserData (
         indexes = [Index(name = "idx_user_book_refs_user_id", columnList = "user_id")]
     )
     @Column(name = "book_refs")
-    var bookRef: MutableList<String>? = null
+    val bookRef: MutableList<String>?
 ){
+    constructor(
+        firstName: String,
+        lastName: String,
+        email: String,
+        phone: String? = null
+    ) : this(
+        userId = 0,
+        firstName = firstName,
+        lastName = lastName,
+        email = email,
+        phone = phone,
+        promoCode = mutableListOf(),
+        bookRef = mutableListOf()
+    )
+
     fun toDto(): UserDataDto =
         UserDataDto(
             userId = this.userId,

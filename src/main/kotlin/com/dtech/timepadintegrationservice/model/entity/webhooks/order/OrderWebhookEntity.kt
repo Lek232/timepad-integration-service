@@ -10,63 +10,63 @@ import java.time.OffsetDateTime
     Index(name = "idx_webhook_order_hook_guid", columnList = "hook_guid"),
     Index(name = "idx_order_id_hook_triggered_at", columnList = "order_id, hook_triggered_at DESC"),
 ])
-class OrderWebhookEntity(
+data class OrderWebhookEntity(
 
     @Id
     @Column(name = "hook_guid", unique = true)
-    var hookGuid: String = "",
+    val hookGuid: String,
 
     @Column(name = "hook_generated_at")
-    var hookGeneratedAt: LocalDateTime = LocalDateTime.now(),
+    val hookGeneratedAt: LocalDateTime,
 
     @Column(name = "hook_triggered_at")
-    var hookTriggeredAt: LocalDateTime = LocalDateTime.now(),
+    val hookTriggeredAt: LocalDateTime,
 
     @Column(name = "created_at")
-    var createdAt: OffsetDateTime = OffsetDateTime.now(),
+    val createdAt: OffsetDateTime,
 
     @Column(name = "order_id")
-    var orderId: Long = 0,
+    val orderId: Long,
 
     @Column(name = "status_name")
     @Enumerated(EnumType.STRING)
-    var statusName: OrderStatus = OrderStatus.NOT_AVAILABLE,
+    val statusName: OrderStatus,
 
     @Column(name = "status_title")
-    var statusTitle: String = "",
+    val statusTitle: String,
 
     @Column(name = "mail")
-    var mail: String = "",
+    val mail: String,
 
     @Column(name = "payment_amount")
-    var paymentAmount: Double = 0.0,
+    val paymentAmount: Double,
 
     @Column(name = "payment_link")
-    var paymentLink: String? = null,
+    val paymentLink: String?,
 
     @Column(name = "event_id")
-    var eventId: Long = 0,
+    val eventId: Long,
 
     @Column(name = "referrer_campaign")
-    var referrerCampaign: String = "",
+    val referrerCampaign: String,
 
     @Column(name = "referrer_medium")
-    var referrerMedium: String = "",
+    val referrerMedium: String,
 
     @Column(name = "referrer_source")
-    var referrerSource: String = "",
+    val referrerSource: String,
 
     @Column(name = "subscribed_to_newsletter")
-    var subscribedToNewsletter: Boolean = false,
+    val subscribedToNewsletter: Boolean,
 
     @Column(name = "last_modified_date")
-    var lastModifiedDate: OffsetDateTime = OffsetDateTime.now(),
+    val lastModifiedDate: OffsetDateTime,
 
     @Column(name = "booking_ref")
-    var bookingRef: String? = null,
+    val bookingRef: String?,
 
     @OneToMany(mappedBy = "order", cascade = [CascadeType.ALL], orphanRemoval = true)
-    var tickets: MutableList<WebhookOrderTicketEntity> = mutableListOf(),
+    val tickets: MutableList<WebhookOrderTicketEntity>,
 
     @ElementCollection
     @CollectionTable(
@@ -76,7 +76,7 @@ class OrderWebhookEntity(
     )
     @MapKeyColumn(name = "answer_key")
     @Column(name = "answer_value", columnDefinition = "TEXT")
-    var answers: MutableMap<String, String> = mutableMapOf(),
+    val answers: MutableMap<String, String>,
 
     @ElementCollection
     @CollectionTable(
@@ -86,5 +86,5 @@ class OrderWebhookEntity(
     )
     @MapKeyColumn(name = "promocode_key")
     @Column(name = "promocode_value", columnDefinition = "TEXT")
-    var promocodes: MutableMap<String, String> = mutableMapOf()
+    val promocodes: MutableMap<String, String>
 )

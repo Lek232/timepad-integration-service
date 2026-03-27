@@ -25,7 +25,7 @@ class RedirectService (
         val relation = UserOrderRelationEntity(
             bookingRef = bookRef,
             userId = userId,
-            eventId = eventId
+            eventId = eventId,
         )
         userOrderRelationRepo.save(relation)
 

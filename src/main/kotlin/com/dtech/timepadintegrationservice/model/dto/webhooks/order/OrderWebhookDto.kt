@@ -22,9 +22,9 @@ data class OrderWebhookDto(
     @JsonProperty("tickets")
     val tickets: List<Ticket>,
     @JsonProperty("answers")
-    val answers: Map<String, String> = emptyMap(),
+    val answers: Map<String, String>? = emptyMap(),
     @JsonProperty("promocodes")
-    val promocodes: Map<String, String> = emptyMap(),
+    val promocodes: Map<String, String>? = emptyMap(),
     @JsonProperty("event")
     val event: Event,
     @JsonProperty("referrer")
@@ -65,9 +65,9 @@ data class OrderWebhookDto(
         @JsonProperty("paid_at")
         val paidAt: OffsetDateTime? = null,
         @JsonProperty("payment_type")
-        val paymentType: String = "",
+        val paymentType: String? = null,
         @JsonProperty("payment_link")
-        val paymentLink: String = "",
+        val paymentLink: String? = null,
         @JsonProperty("tax_rate")
         val taxRate: Double = 0.0,
         @JsonProperty("tax")
@@ -81,7 +81,7 @@ data class OrderWebhookDto(
         @JsonProperty("number")
         val number: String = "",
         @JsonProperty("price_nominal")
-        val priceNominal: String = "",
+        val priceNominal: String? = null,
         @JsonProperty("answers")
         val answers: Map<String, String> = emptyMap(),
         @JsonProperty("ticket_type")
@@ -119,7 +119,7 @@ data class OrderWebhookDto(
         @JsonProperty("name")
         val name: String = "",
         @JsonProperty("description")
-        val description: String = "",
+        val description: String? = null,
         @JsonProperty("buy_amount_min")
         val buyAmountMin: Int = 0,
         @JsonProperty("buy_amount_max")
@@ -139,7 +139,7 @@ data class OrderWebhookDto(
         @JsonProperty("send_personal_links")
         val sendPersonalLinks: Boolean = false,
         @JsonProperty("status")
-        val status: String = ""
+        val status: String? = null
     )
 
     @JsonIgnoreProperties(ignoreUnknown = true)

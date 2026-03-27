@@ -26,37 +26,37 @@ data class Event(
     @JsonProperty("url")
     val url: String = "",
     @JsonProperty("poster_image")
-    val posterImage: PosterImage = PosterImage(),
+    val posterImage: PosterImage? = null,
     @JsonProperty("ad_partner_percent")
     val adPartnerPercent: Int = 0,
     @JsonProperty("locale")
     val locale: String = "",
     @JsonProperty("location")
-    val location: Location = Location(),
+    val location: Location? = null,
     @JsonProperty("organization")
-    val organization: Organization = Organization(),
+    val organization: Organization? = null,
     @JsonProperty("categories")
-    val categories: List<Category> = listOf(),
+    val categories: List<Category>? = null,
     @JsonProperty("tickets_limit")
     val ticketsLimit: Int = 0,
     @JsonProperty("ticket_types")
-    val ticketTypes: List<TicketType> = listOf(),
+    val ticketTypes: List<TicketType>? = null,
     @JsonProperty("personal_links")
-    val personalLinks: List<String> = listOf(),
+    val personalLinks: List<String>? = null,
     @JsonProperty("questions")
-    val questions: List<Question> = listOf(),
+    val questions: List<Question>? = null,
     @JsonProperty("age_limit")
     val ageLimit: String = "",
     @JsonProperty("widgets")
-    val widgets: Widget? = Widget(),
+    val widgets: Widget? = null,
     @JsonProperty("properties")
-    val properties: List<String> = listOf(),
+    val properties: List<String>? = null,
     @JsonProperty("moderation_status")
     val moderationStatus: String = "",
     @JsonProperty("access_status")
     val accessStatus: String = "",
     @JsonProperty("registration_data")
-    val registrationData: RegistrationData = RegistrationData(),
+    val registrationData: RegistrationData? = null,
     @JsonProperty("is_sending_free_tickets")
     val isSendingFreeTickets: Boolean = false,
     @JsonProperty("personal_link_title")
@@ -82,7 +82,7 @@ data class Location(
     @JsonProperty("address")
     val address: String = "",
     @JsonProperty("coordinates")
-    val coordinates: List<Double> = listOf()
+    val coordinates: List<Double>? = null
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -92,15 +92,15 @@ data class Organization(
     @JsonProperty("name")
     val name: String = "",
     @JsonProperty("description_html")
-    val descriptionHtml: String = "",
+    val descriptionHtml: String? = null,
     @JsonProperty("url")
     val url: String = "",
     @JsonProperty("logo_image")
-    val logoImage: LogoImage = LogoImage(),
+    val logoImage: LogoImage? = null,
     @JsonProperty("subdomain")
     val subdomain: String = "",
     @JsonProperty("permissions")
-    val permissions: List<String> = listOf()
+    val permissions: List<String>? = null
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -128,11 +128,11 @@ data class TicketType(
     @JsonProperty("is_promocode_locked")
     val isPromocodeLocked: Boolean = false,
     @JsonProperty("remaining")
-    val remaining: Int = 0,
+    val remaining: Int? = null,
     @JsonProperty("sale_ends_at")
-    val saleEndsAt: OffsetDateTime = OffsetDateTime.now(),
+    val saleEndsAt: OffsetDateTime? = null,
     @JsonProperty("sale_starts_at")
-    val saleStartsAt: OffsetDateTime = OffsetDateTime.now(),
+    val saleStartsAt: OffsetDateTime? = null,
     @JsonProperty("public_key")
     val publicKey: String = "",
     @JsonProperty("is_active")
@@ -142,9 +142,9 @@ data class TicketType(
     @JsonProperty("send_personal_links")
     val sendPersonalLinks: Boolean = false,
     @JsonProperty("sold")
-    val sold: Int = 0,
+    val sold: Int? = null,
     @JsonProperty("attended")
-    val attended: Int = 0,
+    val attended: Int? = null,
     @JsonProperty("limit")
     val limit: Int = 0,
     @JsonProperty("status")
@@ -158,17 +158,17 @@ data class Question(
     @JsonProperty("name")
     val name: String = "",
     @JsonProperty("comment")
-    val comment: String = "",
+    val comment: String? = null,
     @JsonProperty("type")
     val type: QuestionType = QuestionType.TEXT,
     @JsonProperty("possible_answers")
-    val possibleAnswers: List<PossibleAnswer> = listOf(),
+    val possibleAnswers: List<PossibleAnswer>? = null,
     @JsonProperty("is_mandatory")
     val isMandatory: Boolean = false,
     @JsonProperty("is_for_every_visitor")
     val isForEveryVisitor: Boolean = false,
     @JsonProperty("meta")
-    val meta: Meta = Meta()
+    val meta: Meta? = null
 )
 
 enum class QuestionType {
@@ -197,7 +197,7 @@ enum class QuestionType {
 @JsonIgnoreProperties(ignoreUnknown = true)
 data class Widget(
     @JsonProperty("code_html")
-    val codeHtml: String = ""
+    val codeHtml: String? = null
 )
 
 @JsonIgnoreProperties(ignoreUnknown = true)

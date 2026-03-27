@@ -1,7 +1,7 @@
 package com.dtech.timepadintegrationservice.model.dto.userData
 
 data class UserDataDto(
-    val userId: Long = 0,
+    val userId: Long? = null,
     val firstName: String,
     val lastName: String,
     val email: String,

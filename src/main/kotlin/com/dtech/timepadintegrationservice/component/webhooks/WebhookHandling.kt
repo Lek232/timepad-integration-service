@@ -1,5 +1,6 @@
 package com.dtech.timepadintegrationservice.component.webhooks
 
+import com.dtech.timepadintegrationservice.configuration.WebhooksConfig
 import com.dtech.timepadintegrationservice.service.TimepadService
 import org.apache.commons.codec.binary.Hex
 import org.slf4j.Logger
@@ -14,10 +15,12 @@ import javax.crypto.spec.SecretKeySpec
 class WebhookHandling (
     val timepadWebhookService: TimepadService,
     val log: Logger,
+    val webhooksConfig: WebhooksConfig,
+
 ) {
 
-    fun webhookHandling(payload: String, signatureHeader: String?, secret: String, type: String): ResponseEntity<Any>{
-        if (signatureHeader == null || !isSignatureValid(payload, signatureHeader, secret)) {
+    fun webhookHandling(payload: String, signatureHeader: String?, type: String): ResponseEntity<String>{
+        if (signatureHeader == null || !isSignatureValid(payload, signatureHeader, webhooksConfig.orderSecretPhrase)) {
             log.warn("Webhook от Timepad для /$type отклонен: неверная подпись или заголовок отсутствует.")
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Invalid signature")
         }
