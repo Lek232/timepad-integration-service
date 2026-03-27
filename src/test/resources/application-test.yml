@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+timepad:
+  connection:
+    base-url: http://localhost:8080
+    token: test-token
+    connect-timeout: 10
+    read-timeout: 10
+  query-param:
+    organization-id: 1
+    event-access-status:
+      - link_only
+    event-moderation-status:
+      - shown
+    limit: 20
+    skip: 0
+  webhooks:
+    order-secret-phrase: test-order-secret
