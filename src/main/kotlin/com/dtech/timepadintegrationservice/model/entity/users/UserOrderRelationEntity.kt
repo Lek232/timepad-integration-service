@@ -22,7 +22,7 @@ data class UserOrderRelationEntity(
     @Column(name = "event_id", nullable = false)
     val eventId: Long,
 
-    @Column(name = "order_id", )
+    @Column(name = "order_id")
     val orderId: Long?,
 
     @Column(name = "created_at", nullable = false)

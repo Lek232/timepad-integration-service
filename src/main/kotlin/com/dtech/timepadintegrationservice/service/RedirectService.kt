@@ -4,6 +4,7 @@ import com.dtech.timepadintegrationservice.component.TimepadClient
 import com.dtech.timepadintegrationservice.model.entity.users.UserOrderRelationEntity
 import com.dtech.timepadintegrationservice.repository.local.UserDataRepo
 import com.dtech.timepadintegrationservice.repository.local.UserOrderRelationRepo
+import org.slf4j.Logger
 import org.springframework.stereotype.Service
 import org.springframework.web.util.UriComponentsBuilder
 import java.util.UUID
@@ -13,17 +14,23 @@ class RedirectService (
     val client: TimepadClient,
     val userDataRepo: UserDataRepo,
     val userOrderRelationRepo: UserOrderRelationRepo,
+    val log: Logger,
 ){
 
     fun generateRedirectUrl(eventId: Long, userId: Long): String{
 
-        val event = client.getEvent(eventId).getOrNull()
-            ?: throw RuntimeException("Event $eventId not found")
+        val eventUrl = runCatching {
+            val event = client.getEvent(eventId).getOrNull()
+                ?: throw RuntimeException("Event $eventId not found")
+            event.url
+        }.getOrElse { exception ->
+            log.warn("Failed to get event: ${exception.message}")
+            return "Event with such id not found"
+        }
 
-        val eventUrl = event.url
         val bookRef = UUID.randomUUID().toString()
         val userDataDto = userDataRepo.getUserDataByUserId(userId)?.toDto()
-            ?: return  eventUrl
+            ?: return eventUrl
 
         val relation = UserOrderRelationEntity(
             bookingRef = bookRef,
@@ -49,7 +56,14 @@ class RedirectService (
             .build()
             .toUriString()
 
-        userDataRepo.addBookRef(userId, bookRef)
+        runCatching {
+            val user = userDataRepo.findByUserId(userId)
+                ?: throw Exception("User not found")
+            user.bookRef?.add(bookRef)
+            userDataRepo.save(user)
+        }.onFailure {
+            exception ->  log.warn("Book Ref adding error:${exception.message}")
+        }
 
         return url
     }
