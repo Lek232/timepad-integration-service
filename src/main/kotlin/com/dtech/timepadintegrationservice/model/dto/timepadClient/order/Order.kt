@@ -1,4 +1,4 @@
-package com.dtech.timepadintegrationservice.model.dto.order
+package com.dtech.timepadintegrationservice.model.dto.timepadClient.order
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import com.fasterxml.jackson.annotation.JsonProperty

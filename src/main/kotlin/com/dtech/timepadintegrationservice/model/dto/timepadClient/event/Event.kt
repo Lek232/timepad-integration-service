@@ -1,4 +1,4 @@
-package com.dtech.timepadintegrationservice.model.dto.event
+package com.dtech.timepadintegrationservice.model.dto.timepadClient.event
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import com.fasterxml.jackson.annotation.JsonProperty

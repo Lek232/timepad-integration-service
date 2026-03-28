@@ -16,7 +16,10 @@ class RedirectService (
 ){
 
     fun generateRedirectUrl(eventId: Long, userId: Long): String{
-        val event =  client.getEvent(eventId)
+
+        val event = client.getEvent(eventId).getOrNull()
+            ?: throw RuntimeException("Event $eventId not found")
+
         val eventUrl = event.url
         val bookRef = UUID.randomUUID().toString()
         val userDataDto = userDataRepo.getUserDataByUserId(userId)?.toDto()

@@ -1,7 +1,6 @@
 package com.dtech.timepadintegrationservice.controller
 
 import com.dtech.timepadintegrationservice.component.TimepadClient
-import com.dtech.timepadintegrationservice.component.exceptions.handler.OutputExceptionHandler
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PatchMapping
@@ -11,57 +10,36 @@ import org.springframework.web.bind.annotation.RestController
 
 @RestController
 @RequestMapping("/api/events")
-class TimepadController (
-    val timepadClient: TimepadClient,
-    val handler: OutputExceptionHandler
-){
+class TimepadController(
+    private val timepadClient: TimepadClient,
+) {
 
     @GetMapping
-    fun getAllEvents(): ResponseEntity<Any> =
-        try{
-            ResponseEntity.ok(timepadClient.getEventsList())
-        } catch(e: Exception){
-            handler.handleOutputException(e)
-        }
+    fun getAllEvents(): ResponseEntity<*> =
+        timepadClient.getEventsList().toResponseEntity()
 
     @GetMapping("/{eventId}")
-    fun getEventById(@PathVariable("eventId") eventId: Long): ResponseEntity<Any> =
-        try{
-            ResponseEntity.ok(timepadClient.getEvent(eventId))
-        } catch(e: Exception){
-            handler.handleOutputException(e)
-        }
+    fun getEventById(@PathVariable eventId: Long): ResponseEntity<*> =
+        timepadClient.getEvent(eventId).toResponseEntity()
 
     @PatchMapping("/{eventId}/orders/{orderId}/approve")
     fun approveOrder(
-        @PathVariable("eventId") eventId: Long,
-        @PathVariable("orderId") orderId: Long
-    ): ResponseEntity<Any> =
-        try{
-            ResponseEntity.ok(timepadClient.approveOrder(eventId, orderId))
-        } catch(e: Exception){
-            handler.handleOutputException(e)
-        }
+        @PathVariable eventId: Long,
+        @PathVariable orderId: Long
+    ): ResponseEntity<*> =
+        timepadClient.approveOrder(eventId, orderId).toResponseEntity()
 
     @PatchMapping("/{eventId}/orders/{orderId}/reject")
     fun rejectOrder(
-        @PathVariable("eventId") eventId: Long,
-        @PathVariable("orderId") orderId: Long
-    ): ResponseEntity<Any> =
-        try{
-            ResponseEntity.ok(timepadClient.rejectOrder(eventId, orderId))
-        } catch(e: Exception){
-            handler.handleOutputException(e)
-        }
+        @PathVariable eventId: Long,
+        @PathVariable orderId: Long
+    ): ResponseEntity<*> =
+        timepadClient.rejectOrder(eventId, orderId).toResponseEntity()
 
     @PatchMapping("/{eventId}/orders/{orderId}/delete")
     fun deleteOrder(
-        @PathVariable("eventId") eventId: Long,
-        @PathVariable("orderId") orderId: Long
-    ): ResponseEntity<Any> =
-        try{
-            ResponseEntity.ok(timepadClient.deleteOrder(eventId, orderId))
-        } catch(e: Exception){
-            handler.handleOutputException(e)
-        }
+        @PathVariable eventId: Long,
+        @PathVariable orderId: Long
+    ): ResponseEntity<*> =
+        timepadClient.deleteOrder(eventId, orderId).toResponseEntity()
 }
