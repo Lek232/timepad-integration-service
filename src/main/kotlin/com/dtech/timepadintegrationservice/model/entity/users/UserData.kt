@@ -20,23 +20,23 @@ data class UserData (
     @Column(name = "phone")
     val phone: String?,
 
-    @ElementCollection(fetch = FetchType.EAGER)
+    @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(
         name = "user_promo_codes",
         joinColumns = [JoinColumn(name = "user_id")],
         indexes = [Index(name = "idx_user_promo_codes_user_id", columnList = "user_id")]
     )
     @Column(name = "promo_code")
-    val promoCode: MutableList<String>?,
+    val promoCode: MutableSet<String>?,
 
-    @ElementCollection(fetch = FetchType.EAGER)
+    @ElementCollection(fetch = FetchType.LAZY)
     @CollectionTable(
         name = "user_book_refs",
         joinColumns = [JoinColumn(name = "user_id")],
         indexes = [Index(name = "idx_user_book_refs_user_id", columnList = "user_id")]
     )
     @Column(name = "book_refs")
-    val bookRef: MutableList<String>?
+    val bookRef: MutableSet<String>?
 ){
     constructor(
         firstName: String,
@@ -49,8 +49,8 @@ data class UserData (
         lastName = lastName,
         email = email,
         phone = phone,
-        promoCode = mutableListOf(),
-        bookRef = mutableListOf()
+        promoCode = mutableSetOf(),
+        bookRef = mutableSetOf()
     )
 
     fun toDto(): UserDataDto =
