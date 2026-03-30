@@ -1,7 +1,7 @@
 package com.dtech.timepadintegrationservice.component.webhooks
 
 import com.dtech.timepadintegrationservice.configuration.WebhooksConfig
-import com.dtech.timepadintegrationservice.service.TimepadService
+import com.dtech.timepadintegrationservice.service.AsyncService
 import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
@@ -18,7 +18,7 @@ import javax.crypto.spec.SecretKeySpec
 
 class WebhookHandlingTest {
 
-    private val timepadService: TimepadService = mockk()
+    private val timepadService: AsyncService = mockk()
     private val log: Logger = mockk()
     private lateinit var webhookHandling: WebhookHandling
     private lateinit var webhooksConfig: WebhooksConfig

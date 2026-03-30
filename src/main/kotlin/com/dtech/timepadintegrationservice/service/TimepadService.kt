@@ -10,14 +10,12 @@ import com.dtech.timepadintegrationservice.repository.local.UserOrderRelationRep
 import com.dtech.timepadintegrationservice.repository.webhook.OrderWebhookRepo
 import com.dtech.timepadintegrationservice.service.updaters.local.LocalOrderEntityUpdater
 import org.slf4j.Logger
-import org.springframework.scheduling.annotation.Async
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import tools.jackson.databind.ObjectMapper
 import java.time.LocalDateTime
 
 @Service
-
 class TimepadService (
     private val objectMapper: ObjectMapper,
     val orderWebhookMapper: OrderWebhookMapper,
@@ -31,9 +29,8 @@ class TimepadService (
     val userOrderRelationRepo: UserOrderRelationRepo,
 ) {
 
-    @Async("timepadOrderTaskExecutor")
     @Transactional(rollbackFor = [Exception::class])
-    fun processOrderAsync(payload: String) {
+    fun processOrderSync(payload: String) {
         try {
             val orderDto = objectMapper.readValue(payload, OrderWebhookDto::class.java)
             val newOrderEntity = orderWebhookMapper.toEntity(orderDto)

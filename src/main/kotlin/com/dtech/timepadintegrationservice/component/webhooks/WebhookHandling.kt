@@ -1,7 +1,7 @@
 package com.dtech.timepadintegrationservice.component.webhooks
 
 import com.dtech.timepadintegrationservice.configuration.WebhooksConfig
-import com.dtech.timepadintegrationservice.service.TimepadService
+import com.dtech.timepadintegrationservice.service.AsyncService
 import org.apache.commons.codec.binary.Hex
 import org.slf4j.Logger
 import org.springframework.http.HttpStatus
@@ -13,7 +13,7 @@ import javax.crypto.spec.SecretKeySpec
 
 @Component
 class WebhookHandling (
-    val timepadWebhookService: TimepadService,
+    val timepadWebhookService: AsyncService,
     val log: Logger,
     val webhooksConfig: WebhooksConfig,
 

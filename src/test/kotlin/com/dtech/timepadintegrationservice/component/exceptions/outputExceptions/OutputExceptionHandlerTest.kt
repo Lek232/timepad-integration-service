@@ -60,7 +60,7 @@ class OutputExceptionHandlerTest {
         val result = handler.handleOutputException(exception)
 
         val error = result.errorResponse
-        assertEquals("500", error.error) // INTERNAL_ERROR
+        assertEquals("500", error.error)
         assertEquals("Access denied", error.message)
     }
 
