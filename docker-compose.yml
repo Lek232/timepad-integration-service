@@ -1,0 +1,41 @@
+version: '3.4'
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: timepad-postgres
+    environment:
+      POSTGRES_DB: timepadDb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - timepad-network
+
+  app:
+    build: .
+    container_name: timepad-app
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_URL=jdbc:postgresql://postgres:5432/timepadDb
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=1234
+      - TIMEPAD_TOKEN=${TIMEPAD_TOKEN}
+      - TIMEPAD_ORDER_SECRET=${TIMEPAD_ORDER_SECRET}
+      - ORGANIZATION_ID=${ORGANIZATION_ID}
+      - SPRING_PROFILES_ACTIVE=docker
+    depends_on:
+      - postgres
+    networks:
+      - timepad-network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  timepad-network:

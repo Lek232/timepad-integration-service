@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://postgres:5432/timepadDb}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:1234}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+timepad:
+  connection:
+    baseUrl: https://api.timepad.ru
+    token: ${TIMEPAD_TOKEN}
+    connectTimeout: 5
+    readTimeout: 10
+  webhooks:
+    orderSecretPhrase: ${TIMEPAD_ORDER_SECRET}
+  query-param:
+    organizationId: ${ORGANIZATION_ID}
+    eventAccessStatus:
+      - link_only
+    eventModerationStatus:
+      - shown
+    limit: 100
+    skip: 0
+
+logging:
+  level:
+    com.dtech.timepadintegrationservice: DEBUG
+    org.springframework.web.client: DEBUG
