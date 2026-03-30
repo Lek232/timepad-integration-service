@@ -4,7 +4,6 @@ plugins {
     kotlin("plugin.jpa") version "2.2.21"
 	id("org.springframework.boot") version "4.0.3"
 	id("io.spring.dependency-management") version "1.1.7"
-    id("com.autonomousapps.dependency-analysis") version "3.6.1"
 }
 
 group = "com.dtech"

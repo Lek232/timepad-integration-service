@@ -1,0 +1,43 @@
+# Gradle
+.gradle/
+build/
+!build/libs/*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Git
+.git/
+.gitignore
+
+# Логи
+*.log
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Secrets
+.env
+*.env
+example.env
+**/example.env
+
+# Configs with secrets
+**/application-*.yml
+!application-docker.yml
+
+# Tests and temps
+src/test/
+*.tmp
+*.swp
