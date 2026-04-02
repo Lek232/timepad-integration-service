@@ -6,6 +6,7 @@ import io.mockk.mockk
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.http.HttpStatus
 import org.springframework.web.client.HttpClientErrorException
 import java.net.ConnectException
@@ -37,6 +38,19 @@ class OutputExceptionHandlerTest {
     }
 
     @Test
+    fun `handleOutputException should handle DataIntegrityViolationException with CONFLICT`() {
+
+        val exception = DataIntegrityViolationException("Дублирование данных")
+
+        val result = handler.handleOutputException(exception)
+
+        val error = result.errorResponse
+        assertEquals("409", error.error)
+        assertEquals("Дублирование данных", error.message)
+        assertTrue(error.timestamp > 0)
+    }
+
+    @Test
     fun `handleOutputException should handle HttpClientErrorException with BAD_REQUEST`() {
         
         val exception = mockk<HttpClientErrorException>()
@@ -51,7 +65,7 @@ class OutputExceptionHandlerTest {
     }
 
     @Test
-    fun `handleOutputException should handle HttpClientErrorException with FORBIDDEN as INTERNAL_ERROR`() {
+    fun `handleOutputException should handle HttpClientErrorException with FORBIDDEN`() {
         
         val exception = mockk<HttpClientErrorException>()
         every { exception.statusCode } returns HttpStatus.FORBIDDEN
@@ -60,7 +74,7 @@ class OutputExceptionHandlerTest {
         val result = handler.handleOutputException(exception)
 
         val error = result.errorResponse
-        assertEquals("500", error.error)
+        assertEquals("403", error.error)
         assertEquals("Access denied", error.message)
     }
 

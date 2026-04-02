@@ -1,6 +1,6 @@
 package com.dtech.timepadintegrationservice.model.dto.errors
 
-data class OutputErrorResponse(
+data class ErrorResponse(
 
     val error: String,
     val message: String,

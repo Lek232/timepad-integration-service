@@ -1,11 +1,14 @@
-package com.dtech.timepadintegrationservice.service
+package com.dtech.timepadintegrationservice.service.controller
 
 import com.dtech.timepadintegrationservice.component.TimepadClient
 import com.dtech.timepadintegrationservice.model.entity.users.UserOrderRelationEntity
 import com.dtech.timepadintegrationservice.repository.local.UserDataRepo
 import com.dtech.timepadintegrationservice.repository.local.UserOrderRelationRepo
 import org.slf4j.Logger
+import org.springframework.http.HttpHeaders
+import org.springframework.http.HttpStatus
 import org.springframework.stereotype.Service
+import org.springframework.web.client.HttpClientErrorException
 import org.springframework.web.util.UriComponentsBuilder
 import java.util.UUID
 
@@ -24,10 +27,15 @@ class RedirectService (
                 ?: throw RuntimeException("Event $eventId not found")
             event.url
         }.getOrElse { exception ->
-            log.warn("Failed to get event: ${exception.message}")
-            return "Event with such id not found"
+            log.info("Failed to get event: ${exception.message}")
+            throw HttpClientErrorException.create(
+                HttpStatus.NOT_FOUND,
+                "Event not found",
+                HttpHeaders(),
+                "Event not found".toByteArray(),
+                Charsets.UTF_8
+            )
         }
-
         val bookRef = UUID.randomUUID().toString()
         val userDataDto = userDataRepo.getUserDataByUserId(userId)?.toDto()
             ?: return eventUrl

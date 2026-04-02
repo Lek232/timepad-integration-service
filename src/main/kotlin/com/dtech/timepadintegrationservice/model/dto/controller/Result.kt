@@ -1,13 +1,13 @@
-package com.dtech.timepadintegrationservice.model.dto.timepadClient
+package com.dtech.timepadintegrationservice.model.dto.controller
 
-import com.dtech.timepadintegrationservice.model.dto.errors.OutputErrorResponse
+import com.dtech.timepadintegrationservice.model.dto.errors.ErrorResponse
 import org.springframework.http.ResponseEntity
 
-sealed class TimepadResult<out T> {
+sealed class Result<out T> {
 
-    data class Success<T>(val data: T) : TimepadResult<T>()
+    data class Success<T>(val data: T) : Result<T>()
 
-    data class Error(val errorResponse: OutputErrorResponse) : TimepadResult<Nothing>()
+    data class Error(val errorResponse: ErrorResponse) : Result<Nothing>()
 
 
     fun toResponseEntity(): ResponseEntity<*> {

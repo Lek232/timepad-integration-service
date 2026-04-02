@@ -1,17 +1,18 @@
 package com.dtech.timepadintegrationservice.model.dto.timepadClient
 
-import com.dtech.timepadintegrationservice.model.dto.errors.OutputErrorResponse
+import com.dtech.timepadintegrationservice.model.dto.controller.Result
+import com.dtech.timepadintegrationservice.model.dto.errors.ErrorResponse
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import org.springframework.http.HttpStatus
 
-class TimepadResultTest {
+class ResultTest {
 
     @Test
     fun `toResponseEntity should return OK with data for Success`() {
 
         val data = "test data"
-        val result = TimepadResult.Success(data)
+        val result = Result.Success(data)
 
         val response = result.toResponseEntity()
 
@@ -22,11 +23,11 @@ class TimepadResultTest {
     @Test
     fun `toResponseEntity should return error status with error response for Error`() {
 
-        val errorResponse = OutputErrorResponse(
+        val errorResponse = ErrorResponse(
             error = "404",
             message = "Not found"
         )
-        val result = TimepadResult.Error(errorResponse)
+        val result = Result.Error(errorResponse)
 
         val response = result.toResponseEntity()
 
@@ -37,11 +38,11 @@ class TimepadResultTest {
     @Test
     fun `toResponseEntity should handle invalid error code`() {
 
-        val errorResponse = OutputErrorResponse(
+        val errorResponse = ErrorResponse(
             error = "invalid",
             message = "Some error"
         )
-        val result = TimepadResult.Error(errorResponse)
+        val result = Result.Error(errorResponse)
 
         val response = result.toResponseEntity()
 

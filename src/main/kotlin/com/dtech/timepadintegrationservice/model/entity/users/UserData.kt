@@ -15,7 +15,7 @@ data class UserData (
     val firstName: String,
     @Column(name = "last_name")
     val lastName: String,
-    @Column(name = "email")
+    @Column(name = "email", unique = true)
     val email: String,
     @Column(name = "phone")
     val phone: String?,

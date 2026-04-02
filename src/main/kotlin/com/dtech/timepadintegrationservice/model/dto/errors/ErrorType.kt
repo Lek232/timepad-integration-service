@@ -23,10 +23,18 @@ enum class ErrorType(
     BAD_REQUEST(
         "400",
         "Некорректный запрос"
+    ),
+    CONFLICT(
+        "409",
+        "Дублирование данных"
+    ),
+    FORBIDDEN(
+        "403",
+        "Доступ запрещен"
     );
 
-    fun createResponse(message: String? = null): OutputErrorResponse =
-        OutputErrorResponse(
+    fun createResponse(message: String? = null): ErrorResponse =
+        ErrorResponse(
             error = errorCode,
             message = message ?: defaultMessage
         )
